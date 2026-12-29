@@ -669,6 +669,7 @@ details.fold{border-block:1px solid var(--line)}details.fold summary{padding-inl
 .field .hs{margin-top:24px}
 .card .sec{margin:24px 2px 12px}
 
+.page>.bar-top .hs{margin-top:16px}
 /* علامات الإنجاز */
 .pr{gap:8px;padding-block:10px!important}.pm{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:start;min-height:64px}
 .cks{display:flex;gap:6px;flex:none}.ck{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--s4);color:var(--ink3)}
@@ -788,10 +789,10 @@ var P={
       {o:"2",n:"Leg Press (قدمين مرتفعتين)",e:"Leg Press High Foot Position",sw:"50–65 كغ",s:"3 × 10–15",r:120,rir:"2",wt:"متوسط",wc:"#FFA94D",m:"رباعية + أرداف",tip:"🎯 القدمان مرتفعتان على اللوحة — يحوّل الحمل أكثر نحو الأرداف/الأوتار، أقل ضغطاً على الرضفة. لا تنزل تحت 90°.",yt:"https://www.youtube.com/watch?v=IZxyjW7MPJQ",sc:3,heavy:false,sets:3,muscles:["رباعية","أرداف"],isNew:true},
       {o:"3",n:"Hip Thrust",e:"Barbell Hip Thrust",sw:"65–75 كغ",s:"1 × 8–12 (RIR1، شبه-فشل)",r:120,rir:"1",wt:"متوسط–ثقيل",wc:"#FFA94D",m:"أرداف",tip:"V20.1 — مجموعة واحدة مكثّفة بدل 3: الأرداف مُغطاة أصلاً من Squat+Leg Press+RDL، وهذا يبقي الحجم الأسبوعي تحت MAV الجديد. اضغط الأرداف ثانيتين في الأعلى. آمن تماماً للركبة.",yt:"https://www.youtube.com/watch?v=xDmFkJxPzeM",sc:1,sets:1,muscles:["أرداف"],isNew:false},
       {o:"4b",n:"Single-Leg Extension",e:"Single-Leg Extension",sw:"8–12 كغ لكل رجل",s:"3 × 12–15/رجل",r:0,rir:"2",wt:"خفيف–متوسط",wc:"#FFA94D",m:"رباعية (عزل أحادي)",tip:"⚡ V22.2 — سوبرست مع Leg Curl (رباعية/أوتار متضادان). أحادي يصحّح أي فرق قوة بين الرجلين. توقف قبل البسط الكامل — لا تمدد الركبة 100%.",yt:"https://www.youtube.com/watch?v=YyvSfVjQeL0",sc:0,sets:0,muscles:["رباعية"],ss:"D1",isNew:true},
-      {o:"4c",n:"Seated Leg Curl (ثني جالس)",e:"Seated Leg Curl",sw:"25–35 كغ",s:"3 × 10–15",r:90,rir:"2",wt:"متوسط",wc:"#96CEB4",m:"أوتار",tip:"V25 — الجالس فقط: نمو أكبر للأوتار (+14% مقابل +9% للمستلقي، Maeo 2021). ⚡ الجزء الثاني من السوبرست أعلاه — يضمن تردد أول للأوتار أسبوعياً. يفضَّل الجالس.",yt:"https://www.youtube.com/watch?v=1Tq3QdYUuHs",sc:3,sets:3,muscles:["أوتار"],isNew:true},
+      {o:"4c",n:"Seated Leg Curl (ثني جالس)",e:"Seated Leg Curl",sw:"25–35 كغ",s:"3 × 10–15",r:90,rir:"2",wt:"متوسط",wc:"#96CEB4",m:"أوتار",tip:"V25 — الجالس فقط: نمو أكبر للأوتار (+14% مقابل +9% للمستلقي، Maeo 2021). يضمن التردد الأول للأوتار في الأسبوع.",yt:"https://www.youtube.com/watch?v=1Tq3QdYUuHs",sc:3,sets:3,muscles:["أوتار"],isNew:true},
       
-      {o:"6",n:"Standing Calf Raise",e:"Standing Calf Raise",sw:"30–40 كغ",s:"3 × 10–15",r:0,rir:"1",wt:"متوسط",wc:"#51CF66",m:"بطة الساق (Gastrocnemius)",tip:"⚡ V22.3.4 — الجزء الأول من السوبرست مع Farmer's Carry: بلا راحة بينهما، راحة 60 ثانية بعد الزوج. ركبة مستقيمة — يعزل الـ Gastrocnemius. مدى كامل، توقف أعلى.",yt:"https://www.youtube.com/watch?v=gwLzBJYoWlI",sc:3,sets:3,muscles:["بطة الساق"],isNew:false},
-      {o:"7",n:"Farmer's Carry (مشي بالأثقال)",e:"Farmer's Carry",sw:"20 كغ لكل يد كنقطة بداية تقديرية — اضبط حتى RIR 2",s:"3 × 2 لفة (30–40 م)",r:60,rir:"—",wt:"متوسط",wc:"#FFA94D",m:"ترابيس + سواعد (قبضة)",tip:"⚡ V22.3.4 — الجزء الثاني من السوبرست مع السمانة الواقفة: بلا راحة بينهما، راحة 60 ثانية بعد الزوج. أُضيف ليمنح الترابيس والساعدين مرة ثانية في الأسبوع. دمبلان ثقيلان، صدر مرفوع، خطوات قصيرة ثابتة بلا ميل للجذع. اللفة = 30–40 م؛ سجّل عدد اللفات في خانة التكرار (رقم 1RM هنا مؤشر تقدّم فقط لا قوة قصوى). الوزن المقترح تقدير للبداية لا قياس لقوتك. إن ظهر ألم في الكتف اليسرى خفّف الوزن أو أوقف التمرين.",yt:"https://www.youtube.com/results?search_query=Farmer%27s+Carry",sc:3,sets:3,muscles:["سواعد","ترابيس"],isNew:true},
+      {o:"6",n:"Standing Calf Raise",e:"Standing Calf Raise",sw:"30–40 كغ",s:"3 × 10–15",r:60,rir:"1",wt:"متوسط",wc:"#51CF66",m:"بطة الساق (Gastrocnemius)",tip:"ركبة مستقيمة — يعزل الـ Gastrocnemius. مدى كامل، توقف أعلى.",yt:"https://www.youtube.com/watch?v=gwLzBJYoWlI",sc:3,sets:3,muscles:["بطة الساق"],isNew:false},
+      {o:"7",n:"Farmer's Carry (مشي بالأثقال)",e:"Farmer's Carry",sw:"20 كغ لكل يد كنقطة بداية تقديرية — اضبط حتى RIR 2",s:"3 × 2 لفة (30–40 م)",r:60,rir:"—",wt:"متوسط",wc:"#FFA94D",m:"ترابيس + سواعد (قبضة)",tip:"أُضيف ليمنح الترابيس والساعدين مرة ثانية في الأسبوع. دمبلان ثقيلان، صدر مرفوع، خطوات قصيرة ثابتة بلا ميل للجذع. اللفة = 30–40 م؛ سجّل عدد اللفات في خانة التكرار (رقم 1RM هنا مؤشر تقدّم فقط لا قوة قصوى). الوزن المقترح تقدير للبداية لا قياس لقوتك. إن ظهر ألم في الكتف اليسرى خفّف الوزن أو أوقف التمرين.",yt:"https://www.youtube.com/results?search_query=Farmer%27s+Carry",sc:3,sets:3,muscles:["سواعد","ترابيس"],isNew:true},
       {o:"8",n:"Hip Abduction بالكابل",e:"Cable Hip Abduction",sw:"وزن خفيف–متوسط",s:"2 × 15–20/رجل",r:90,rir:"1",wt:"خفيف",wc:"#51CF66",m:"أرداف متوسطة",tip:"V25 — أُضيف هنا أيضاً: إرشادات ألم الركبة (Willy 2019، Neal 2024) توصي بتقوية الورك. الركبة لا تنحرف للداخل.",yt:"https://www.youtube.com/watch?v=jTYOw7D9Kj0",sc:0,sets:0,muscles:["أرداف"],isNew:true},
       {o:"11",n:"Power Squat",e:"Power Squat",sw:"حسب الآلة",s:"2 × 8–12",r:120,rir:"1–2",wt:"متوسط",wc:"#FFA94D",m:"رباعية/أرداف",tip:"V27 — Power Squat (Etenon PL2520) بدل Hack Squat، نفس الحجم.",yt:"",sc:2,sets:2,muscles:["رباعية"],isNew:true}
     ],
@@ -831,7 +832,7 @@ var P={
       {o:"0",n:"Band External Rotation (وقاية الكفة)",e:"Band External Rotation",sw:"مقاومة خفيفة جداً",s:"2 × 15/جانب",r:45,rir:"—",wt:"خفيف جداً",wc:"#CE93D8",m:"الكفة المدورة — وقائي",tip:"🎯 V22.1 — إلزامي قبل أي ضغط/سحب للكتف، خاصة كتفك الأيسر. المرفق ثابت بجانب الجسم بزاوية 90°، أدر الساعد للخارج ببطء ضد مقاومة الباند الخفيفة جداً. ليس تمرين قوة — تفعيل وقائي فقط.",yt:"https://www.youtube.com/watch?v=JQ3nJ-xoZ0Y",sc:2,sets:2,muscles:[],isActivation:true,isNew:true},
       {o:"1",n:"Machine Chest Press",e:"Machine Chest Press",sw:"حسب الآلة",s:"3 × 8–12",r:150,rir:"2",wt:"متوسط–ثقيل",wc:"#FFA94D",m:"صدر علوي",tip:"V27 — آلة الصدر بمسار ثابت بدل Landmine، لتقليل حمل الدلتا الأمامي على الكتف المحمي.",yt:"https://www.youtube.com/watch?v=lWgxA7WHOCw",sc:3,heavy:true,sets:3,muscles:["صدر علوي"],isNew:true},
       {o:"2",n:"تجديف مدعوم على الصدر",e:"Chest-Supported Row",sw:"18–22 كغ لكل دمبل أو آلة مكافئة",s:"4 × 8–12",r:120,rir:"2",wt:"متوسط",wc:"#96CEB4",m:"ظهر وسط",tip:"V25 — 5 بدل 6 لإفساح الوقت للذراعين. 🎯 V20 — نُقل ليكون ثانياً: يمنح كتفك الأيسر راحة نسبية بعد اللاندماين قبل تمرين السحب التالي. الدعم الصدري يلغي الغش بالجذع، آمن تماماً لأسفل الظهر.",yt:"https://www.youtube.com/watch?v=k1bTVo5UxRY",sc:4,sets:4,muscles:["ظهر وسط"],isNew:false},
-      {o:"3",n:"Assisted Pull-up (قبضة واسعة)",e:"Assisted Pull-up",sw:"المساعدة بالكيلو (نقص المساعدة = تقدم)",s:"5 × 6–8",r:150,rir:"2",wt:"متوسط–ثقيل",wc:"#45B7D1",m:"ظهر عرض (Lats)",tip:"V27 — آلة المساعدة: الوزن هنا هو المساعدة، فالتقدم يعني إنقاص المساعدة. التطبيق يقترح زيادة الوزن، فاعكس الاقتراح.",yt:"https://www.youtube.com/watch?v=eGo4IYlbE5g",sc:5,heavy:true,sets:5,muscles:["ظهر عرض"],isNew:true},
+      {o:"3",n:"Assisted Pull-up (قبضة واسعة)",e:"Assisted Pull-up",sw:"المساعدة بالكيلو (نقص المساعدة = تقدم)",s:"5 × 6–8",r:150,rir:"2",wt:"متوسط–ثقيل",wc:"#45B7D1",m:"ظهر عرض (Lats)",tip:"V27 — آلة المساعدة: الوزن هنا هو المساعدة، فالتقدم يعني إنقاص المساعدة. الاقتراح في التطبيق يُنقصها عندما تكمل التكرارات.",yt:"https://www.youtube.com/watch?v=eGo4IYlbE5g",sc:5,heavy:true,sets:5,muscles:["ظهر عرض"],isNew:true},
       {o:"4",n:"ضغط دمبل منحدر",e:"Decline DB Press",sw:"20–24 كغ لكل دمبل",s:"2 × 8–12",r:120,rir:"2",wt:"متوسط",wc:"#FFA94D",m:"صدر سفلي",tip:"🎯 V22.2 — استُبدل بـFlat: الزاوية المنحدرة تستهدف الصدر السفلي بدقة أعلى. لا تبالغ في الانحدار (-15° إلى -30° كافية) لتفادي الدوخة.",yt:"https://www.youtube.com/watch?v=LfyQBUKR8SE",sc:2,sets:2,muscles:["صدر سفلي"],isNew:true},
       {o:"5",n:"رفع جانبي كابل",e:"Cable Lateral Raise",sw:"5–8 كغ لكل جانب",s:"5 × 12–20",r:90,rir:"1",wt:"خفيف",wc:"#51CF66",m:"دلتا جانبي",tip:"V25 — 5 مجموعات وراحة 90 ث. تردد ثانٍ — الدلتا الجانبي يتحمل حجماً عالياً.",yt:"https://www.youtube.com/watch?v=3VcKaXpzqRo",sc:5,sets:5,muscles:["دلتا جانبي"],isNew:false},
       {o:"6",n:"رفرفة خلفية",e:"Rear Delt Fly",sw:"6–8 كغ لكل دمبل",s:"2 × 12–15",r:75,rir:"1",wt:"خفيف",wc:"#CE93D8",m:"دلتا خلفي",tip:"الجذع مائل للأمام، ارفع للجانبين بذراعين شبه مستقيمتين.",yt:"https://www.youtube.com/watch?v=EA7u4Q_8HQ0",sc:2,sets:2,muscles:["دلتا خلفي"],isNew:false},
@@ -861,7 +862,7 @@ var P={
       {o:"4b",n:"Hip Abduction بالكابل",e:"Cable Hip Abduction",sw:"وزن خفيف–متوسط",s:"2 × 15–20/رجل",r:90,rir:"1",wt:"خفيف",wc:"#51CF66",m:"أرداف متوسطة",tip:"V20.1 — نُقل هنا حصراً (من Lower A) لتفادي تجاوز MAV الأسبوعي للأرداف. يثبّت الركبة ويمنع انحرافها الداخلي (Valgus) — القيمة الوقائية كاملة بمجموعتين فقط.",yt:"https://www.youtube.com/watch?v=jTYOw7D9Kj0",sc:2,sets:2,muscles:["أرداف"],isNew:true},
       
       {o:"6",n:"رفع أرجل مستلقياً",e:"Lying Leg Raise",sw:"وزن الجسم",s:"2 × 12–15",r:60,rir:"1",wt:"خفيف",wc:"#8CE99A",m:"بطن (سفلي)",tip:"الظهر مثبّت بالأرض، لا تتأرجح. أنزل الرجلين ببطء.",yt:"https://www.youtube.com/watch?v=JB2oyawG9KI",sc:2,sets:2,muscles:["بطن"],isNew:true},
-      {o:"7",n:"Pallof Press (anti-rotation)",e:"Pallof Press",sw:"وزن خفيف–متوسط",s:"2 × 12/جانب",r:0,rir:"1",wt:"خفيف",wc:"#8CE99A",m:"بطن (ثبات دوراني)",tip:"⚡ V22.3.4 — الجزء الأول من السوبرست مع Wrist Curl: بلا راحة بينهما، راحة 60 ثانية بعد الزوج. ثبات مقاومة الدوران — يفيد أسفل الظهر وثباتك أثناء القيادة.",yt:"https://www.youtube.com/watch?v=AH_QZLm_0-s",sc:2,sets:2,muscles:["بطن"],isNew:false},
+      {o:"7",n:"Pallof Press (anti-rotation)",e:"Pallof Press",sw:"وزن خفيف–متوسط",s:"2 × 12/جانب",r:60,rir:"1",wt:"خفيف",wc:"#8CE99A",m:"بطن (ثبات دوراني)",tip:"ثبات مقاومة الدوران — يفيد أسفل الظهر وثباتك أثناء القيادة.",yt:"https://www.youtube.com/watch?v=AH_QZLm_0-s",sc:2,sets:2,muscles:["بطن"],isNew:false},
       {o:"8",n:"Wrist Curl + Reverse Curl",e:"Wrist Curl and Reverse Curl",sw:"8–12 كغ",s:"2 × 12",r:60,rir:"2",wt:"خفيف",wc:"#FFD43B",m:"سواعد",tip:"⚡ V22.3.4 — الجزء الثاني من السوبرست مع Pallof Press: بلا راحة بينهما، راحة 60 ثانية بعد الزوج. أُعيد من الأحد إلى يوم تدريب ليأخذ الساعدان يومين فعليين (الأول Farmer's Carry الأربعاء). ساعد على الفخذ أو مقعد، مدى كامل بلا ألم.",yt:"https://www.youtube.com/watch?v=FBPdSya92Ik",sc:0,sets:0,muscles:["سواعد"],ss:"F2",isNew:true},
       {o:"9",n:"Goblet Squat",e:"Goblet Squat",sw:"25–35 كغ (دمبل)",s:"2 × 10–15",r:120,rir:"1–2",wt:"متوسط",wc:"#FFA94D",m:"رباعية/أرداف",tip:"V26 — منفصل عن Box Squat (الأربعاء). سقف 15 تكرارًا.",yt:"",sc:2,sets:2,muscles:["رباعية"],isNew:true},
       {o:"10",n:"Leg Press",e:"Leg Press",sw:"60–80 كغ",s:"2 × 10–15",r:120,rir:"1–2",wt:"متوسط",wc:"#FFA94D",m:"رباعية/أرداف",tip:"V26 — منفصل عن Hack Squat.",yt:"",sc:2,sets:2,muscles:["رباعية"],isNew:true},
@@ -1049,8 +1050,8 @@ function getWK(off){var d=new Date();d.setDate(d.getDate()-(off)*7);var t=new Da
 function getWL(off){if(off===0)return "هذا الأسبوع";if(off===1)return "الأسبوع الماضي";return "منذ "+off+" أسابيع";}
 function getTD(day,idx,wk){return lsGet("wt_"+day+"_"+idx+"_"+wk)||[];}
 function setTD(day,idx,wk,data){lsSet("wt_"+day+"_"+idx+"_"+wk,data);}
-function getBest1RM(day,idx){var best=0;for(var w=0;w<8;w++){var data=getTD(day,idx,getWK(w));data.forEach(function(s){if(s.kg&&s.reps){var rm=calc1RM(s.kg,s.reps);if(rm>best)best=rm;}});}return best;}
-function getCurrent1RM(day,idx){var data=getTD(day,idx,getWK(0));var best=0;data.forEach(function(s){if(s.kg&&s.reps){var rm=calc1RM(s.kg,s.reps);if(rm>best)best=rm;}});return best;}
+function getBest1RM(day,idx){if(isAsst(P[day].ex[idx]))return 0;var best=0;for(var w=0;w<8;w++){var data=getTD(day,idx,getWK(w));data.forEach(function(s){if(s.kg&&s.reps){var rm=calc1RM(s.kg,s.reps);if(rm>best)best=rm;}});}return best;}
+function getCurrent1RM(day,idx){if(isAsst(P[day].ex[idx]))return 0;var data=getTD(day,idx,getWK(0));var best=0;data.forEach(function(s){if(s.kg&&s.reps){var rm=calc1RM(s.kg,s.reps);if(rm>best)best=rm;}});return best;}
 function isPR(day,idx){var cur=getCurrent1RM(day,idx);if(!cur)return false;for(var w=1;w<8;w++){var data=getTD(day,idx,getWK(w));var prevBest=0;data.forEach(function(s){if(s.kg&&s.reps){var rm=calc1RM(s.kg,s.reps);if(rm>prevBest)prevBest=rm;}});if(prevBest>=cur)return false;}return true;}
 function getWeeklyLoad(day,idx,weekOffset){var data=getTD(day,idx,getWK(weekOffset));return calcVolumeLoad(data);}
 function get1RMHistory(day,idx){var res=[];for(var i=5;i>=0;i--){var data=getTD(day,idx,getWK(i));var best=0;data.forEach(function(s){if(s.kg&&s.reps){var rm=calc1RM(s.kg,s.reps);if(rm>best)best=rm;}});res.push({lbl:getWL(i),rm:best});}return res;}
@@ -1658,13 +1659,18 @@ function saveSV(){lsSet("sv20_1",{day:S.day,psych:PSY,bw:BW});}
 
 // ── سجلات ──
 function done(e){return !!e&&e.kg!==""&&e.kg!=null&&e.reps!==""&&e.reps!=null;}
-function logList(day){var o=[];P[day].ex.forEach(function(ex,i){if(ex.sc>0)o.push(i);});return o;}
+// ترتيب العرض فقط: أرقام التمارين في التخزين لا تتغيّر، فلا تختلط الأوزان المسجّلة
+var ORD={mon:[0,1,2,3,4,10,5,6,7,8],wed:[0,1,2,9,3,5,6,7],sat:[1,9,10,3,4,5,12,6,7,11]};
+function logList(day){var o=[];P[day].ex.forEach(function(ex,i){if(ex.sc>0)o.push(i);});var q=ORD[day];
+  return q?o.sort(function(a,b){var x=q.indexOf(a),y=q.indexOf(b);return (x<0?99+a:x)-(y<0?99+b:y);}):o;}
+function isAsst(ex){return !!ex&&ex.e==="Assisted Pull-up";}   // آلة المساعدة: وزن أقل = تقدّم
+function volOf(day,i,sets){return isAsst(P[day].ex[i])?0:calcVolumeLoad(sets);}
 function setsW(day,idx,w){return getTD(day,idx,getWK(w));}
 function doneN(day,idx,w){return setsW(day,idx,w||0).filter(done).length;}
 function exDone(day,idx){return doneN(day,idx,0)>=P[day].ex[idx].sc;}
 function dayTot(day){var t=0,d=0;logList(day).forEach(function(i){var sc=P[day].ex[i].sc;t+=sc;d+=Math.min(sc,doneN(day,i,0));});return {t:t,d:d};}
 function trainedOn(day,w){var l=logList(day);for(var k=0;k<l.length;k++){if(setsW(day,l[k],w).some(done)||chkOf(day,l[k],w)>0)return true;}return false;}
-function volW(w){var v=0;DAYS.forEach(function(d){logList(d.id).forEach(function(i){v+=calcVolumeLoad(setsW(d.id,i,w).filter(done));});});return v;}
+function volW(w){var v=0;DAYS.forEach(function(d){logList(d.id).forEach(function(i){v+=volOf(d.id,i,setsW(d.id,i,w).filter(done));});});return v;}
 function prCount(){var c=0;DAYS.forEach(function(d){logList(d.id).forEach(function(i){if(isPR(d.id,i))c++;});});return c;}
 
 // ═══ المدرب الذكي — تدرّج مزدوج (Double Progression) ═══
@@ -1680,6 +1686,10 @@ function suggest(day,idx){
   var ex=P[day].ex[idx],rr=repRange(ex);if(!rr)return null;
   var inc=incOf(ex),L=lastPrior(day,idx),dl=dlNow();
   if(!L){var k=swStart(ex);return {kg:k,reps:rr.lo,why:k==null?"لا يوجد سجل سابق — اختر وزناً يترك "+(ex.rir||"2")+" تكرار في الخزان":"أول مرة — بداية تقديرية من البرنامج. اضبط حتى RIR "+(ex.rir||"2"),first:true};}
+  if(isAsst(ex)){var mn=Math.min.apply(null,L.sets.map(function(s){return +s.kg;})),all=L.sets.length>=ex.sc&&L.sets.every(function(s){return +s.reps>=rr.hi;}),low=L.sets.filter(function(s){return +s.reps<rr.lo;}).length>=L.sets.length/2;
+    if(dl.score>=3)return {kg:mn,reps:rr.lo,why:"أسبوع Deload: نفس المساعدة، نصف المجموعات",deload:true};
+    if(all)return {kg:Math.max(0,rnd(mn-inc)),reps:rr.lo,why:mn>0?"أكملت "+rr.hi+" في كل المجموعات — أنقص المساعدة "+fmtKg(Math.min(inc,mn))+" كغ":"بلا مساعدة — أضف تكراراً",up:true};
+    return {kg:mn,reps:low?rr.lo:Math.min(rr.hi,Math.max.apply(null,L.sets.map(function(s){return +s.reps;}))+1),why:low?"لم تصل "+rr.lo+" تكرارات — زد المساعدة قليلاً إن احتجت":"نفس المساعدة — زد تكراراً"};}
   var kgs=L.sets.map(function(s){return +s.kg;}),top=Math.max.apply(null,kgs);
   var atTop=L.sets.filter(function(s){return +s.kg===top;});
   var reps=atTop.map(function(s){return +s.reps;});
@@ -1953,7 +1963,7 @@ function warmHTML(ex){var st=[[30,"× 8","تحضير مفصلي","45 ث"],[50,"�
   return h+'<p class="cap">'+numify("بعد W4 استرح دقيقتين كاملتين ثم ابدأ مجموعات العمل.")+'</p></div>';}
 function finishView(day){
   var dp=P[day],o=lsGet(sessKey(day))||{},mins=o.start?Math.round(((o.end||Date.now())-o.start)/60000):0,T=dayTot(day);
-  var v0=0,v1=0,prs=[];logList(day).forEach(function(i){v0+=calcVolumeLoad(setsW(day,i,0).filter(done));v1+=calcVolumeLoad(setsW(day,i,1).filter(done));if(isPR(day,i)&&lastPrior(day,i))prs.push(dp.ex[i].n);});
+  var v0=0,v1=0,prs=[];logList(day).forEach(function(i){v0+=volOf(day,i,setsW(day,i,0).filter(done));v1+=volOf(day,i,setsW(day,i,1).filter(done));if(isPR(day,i)&&lastPrior(day,i))prs.push(dp.ex[i].n);});
   var dv=v1?Math.round((v0-v1)/v1*100):null;
   var h='<div class="sess"><div class="wrap page" style="padding-bottom:40px"><header class="bar-top"><div class="t"><div class="eyebrow">'+esc(WDN[day])+'</div><div class="h1">'+numify(dp.title)+' — انتهت</div></div></header>';
   h+='<section class="hero"><svg class="bgplate" viewBox="0 0 48 48" aria-hidden="true"><circle class="b" cx="24" cy="24" r="23"/><circle class="g" cx="24" cy="24" r="15.5"/><circle class="h" cx="24" cy="24" r="5"/></svg><div class="hero-k">'+ic("trophy",16)+'<span>عمل جيد</span></div><div class="hero-t">'+N(finCount(day)+"/"+logList(day).length)+'</div><div class="hero-s">تمارين أنجزتها، و'+N(T.d)+' مجموعة مسجّلة بالوزن</div></section>';
@@ -1991,10 +2001,10 @@ function planView(){
   h+=weekStrip(id,"pickPDay");
   if(dp.warmup&&dp.warmup.length)h+='<details class="fold"><summary>'+ic("flame",18)+'<span>إحماء — '+N("5")+' دقائق</span>'+ic("chevron-down",18,"chev")+'</summary><div class="fb"><ul class="bul">'+dp.warmup.map(function(s){return '<li>'+numify(s)+'</li>';}).join("")+'</ul></div></details>';
   var lastG=null,open=false;
-  dp.ex.forEach(function(ex,i){
+  (isTrain(id)?logList(id):dp.ex.map(function(_,i){return i;})).forEach(function(i,k){var ex=dp.ex[i];
     var g=ex.ss?ex.ss.replace(/\d/g,""):null;
     if(g!==lastG){if(open)h+='</div>';open=false;if(g){h+='<div class="ssg"><div class="lbl">'+tg("ss",ic("zap",12)+"سوبرست "+g)+'<span>بلا راحة بينهما</span></div>';open=true;}lastG=g;}
-    h+=exCard(id,i,ex);
+    h+=exCard(id,i,ex,k+1);
   });
   if(open)h+='</div>';
   if(dp.abs&&dp.abs.length){h+=sec("البطن","في النهاية");dp.abs.forEach(function(a,i){h+='<div class="ex"><button onclick="togOpen(\''+id+'_a'+i+'\')" aria-expanded="'+!!S.open[id+"_a"+i]+'" data-fk="ab'+i+'"><span class="pn">'+ic("target",16)+'</span><span class="li-m"><span class="li-t">'+exName(a.n)+'</span><span class="pl-meta"><span class="tgt">'+numify(a.s)+'</span></span></span>'+ic("chevron-down",18,"chev")+'</button>'+(S.open[id+"_a"+i]?'<div class="xb"><p class="p">'+numify(a.tip)+'</p><a class="vid" href="'+ytSearch(a)+'" target="_blank" rel="noopener">'+ic("circle-play",20)+'<span>شاهد</span>'+ic("external-link",16)+'</a></div>':'')+'</div>';});}
@@ -2007,9 +2017,9 @@ function planView(){
   if(dp.anote)h+='<section class="card"><div class="card-h">'+ic("list-checks",18)+'<span class="h3">لماذا هذا الترتيب؟</span></div><p class="p">'+numify(dp.anote)+'</p></section>';
   return h;
 }
-function exCard(day,i,ex){
+function exCard(day,i,ex,no){
   var k=day+"_"+i,o=!!S.open[k],c1=getCurrent1RM(day,i),grp=ex.ss?ex.ss.replace(/\d/g,""):null;
-  var h='<div class="ex'+(o?' open':'')+'"><button onclick="togOpen(\''+k+'\')" aria-expanded="'+o+'" data-fk="ex'+i+'"><span class="pn">'+N(i+1)+'</span><span class="li-m"><span class="li-t">'+exName(ex.n)+(ex.heavy?tg("heavy","ثقيل"):"")+(ex.isNew?tg("new","جديد"):"")+(isPR(day,i)?tg("pr","رقم قياسي"):"")+'</span>';
+  var h='<div class="ex'+(o?' open':'')+'"><button onclick="togOpen(\''+k+'\')" aria-expanded="'+o+'" data-fk="ex'+i+'"><span class="pn">'+N(no||i+1)+'</span><span class="li-m"><span class="li-t">'+exName(ex.n)+(ex.heavy?tg("heavy","ثقيل"):"")+(ex.isNew?tg("new","جديد"):"")+(isPR(day,i)?tg("pr","رقم قياسي"):"")+'</span>';
   h+='<span class="pl-meta"><span class="tgt">'+numify(ex.s)+'</span>'+(ex.r?'<span>'+numify(rl(ex.r))+'</span>':grp?'<span class="acc-t">بلا راحة</span>':'')+(ex.rir&&ex.rir!=="—"?'<span>'+numify("RIR "+ex.rir)+'</span>':'')+(c1?'<span>'+numify("1RM ~"+c1)+'</span>':'')+'</span></span>'+ic("chevron-down",18,"chev")+'</button>';
   if(o){
     h+='<div class="xb">'+exPic(ex,'exa-'+i);
@@ -2229,11 +2239,11 @@ function exWeeks(day,idx){var pre="wt_"+day+"_"+idx+"_",om=offMap(),out=[];
   return out.sort(function(a,b){return b.o-a.o;});}
 // أبعد أسبوع فيه بيانات
 function maxOff(){var om=offMap(),m=-1;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(k.indexOf("wt_")===0||k.indexOf("chk_")===0)){var wk=k.slice(k.lastIndexOf("_w")+1),va=lsGet(k)||[];if(wk in om&&om[wk]>m&&(k.charAt(0)==="c"?Object.keys(va).some(function(q){return va[q]>0;}):va.some(done)))m=om[wk];}}}catch(e){}return m;}
-function recsOf(day,idx){var W=exWeeks(day,idx),r={heavy:null,rm:null,reps:null,vol:null,n:0,first:null};
+function recsOf(day,idx){var asst=isAsst(P[day].ex[idx]),W=exWeeks(day,idx),r={heavy:null,rm:null,reps:null,vol:null,n:0,first:null};
   W.forEach(function(w){var v=calcVolumeLoad(w.sets);r.n++;if(r.first===null||w.o>r.first)r.first=w.o;
     if(!r.vol||v>r.vol.v)r.vol={v:v,o:w.o};
-    w.sets.forEach(function(s){var kg=+s.kg,rp=+s.reps,rm=kg>0?calc1RM(kg,rp):0;
-      if(!r.heavy||kg>r.heavy.kg||(kg===r.heavy.kg&&rp>r.heavy.reps))r.heavy={kg:kg,reps:rp,o:w.o};
+    w.sets.forEach(function(s){var kg=+s.kg,rp=+s.reps,rm=kg>0&&!asst?calc1RM(kg,rp):0;
+      if(!r.heavy||(asst?kg<r.heavy.kg:kg>r.heavy.kg)||(kg===r.heavy.kg&&rp>r.heavy.reps))r.heavy={kg:kg,reps:rp,o:w.o};
       if(rm>0&&(!r.rm||rm>r.rm.v))r.rm={v:rm,kg:kg,reps:rp,o:w.o};
       if(!r.reps||rp>r.reps.reps||(rp===r.reps.reps&&kg>r.reps.kg))r.reps={kg:kg,reps:rp,o:w.o};});});
   r.weeks=W;return r;}
@@ -2274,7 +2284,7 @@ function histView(){
   for(var o=0;o<=mo&&shown<lim;o++){
     var days=DAYS.filter(function(d){return isTrain(d.id)&&trainedOn(d.id,o);});
     if(!days.length)continue;shown++;
-    var vol=0;days.forEach(function(d){logList(d.id).forEach(function(i){vol+=calcVolumeLoad(setsW(d.id,i,o).filter(done));});});
+    var vol=0;days.forEach(function(d){logList(d.id).forEach(function(i){vol+=volOf(d.id,i,setsW(d.id,i,o).filter(done));});});
     h+=sec(wkLbl(o),N(days.length)+" جلسات · "+N(vol>=1000?(vol/1000).toFixed(1)+"k":vol)+" كغ");
     h+='<div class="list">';
     days.forEach(function(d){var k=d.id+"_"+o,open=S.hx===k,sets=0,v=0,ses=lsGet("sess_"+d.id+"_"+getWK(o))||{},mins=ses.start&&ses.end?Math.round((ses.end-ses.start)/60000):null;
