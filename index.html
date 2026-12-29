@@ -1819,11 +1819,11 @@ function todayView(){
 function togArr(k,i){var a=lsGet(k)||[],p=a.indexOf(i);if(p>=0)a.splice(p,1);else a.push(i);lsSet(k,a);render();}
 function getW(day){return lsGet("water_"+day+"_"+getWK(0))||0;}
 function setW(day,n){var c=getW(day);lsSet("water_"+day+"_"+getWK(0),c>=n?n-1:n);render();}
-// ═══ الساعة: تطبيق الويب لا يقرأ Apple Santé مباشرة، فالاختصار ينسخ سطراً: PROGRAMME|التاريخ|الخطوات|كم|سعرات ═══
+// ═══ الساعة: تطبيق الويب لا يقرأ Apple Santé مباشرة، فالاختصار ينسخ أربعة أسطر: التاريخ، الخطوات، كم، السعرات ═══
 function wGet(d){return lsGet("wch_"+(d||dateKey()))||{};}
 function wNum(t,int){t=String(t==null?"":t).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632;}).replace(/[\s\u00a0\u202f]/g,"");
   if(int&&/^\d{1,3}([.,]\d{3})+$/.test(t))t=t.replace(/[.,]/g,"");var n=parseFloat(t.replace(",","."));return isFinite(n)&&n>=0?n:null;}
-function wParse(t){var a=String(t||"").trim().split("|");if(a[0].trim()!=="PROGRAMME"||a.length<5)return null;var d=a[1].trim();
+function wParse(t){var a=String(t||"").trim().split(/[|\r\n]+/);if(a[0].trim()!=="PROGRAMME")a.unshift("PROGRAMME");if(a.length!==5)return null;var d=a[1].trim().slice(0,10);
   if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>dateKey())return null;var st=wNum(a[2],true),km=wNum(a[3]),kc=wNum(a[4],true);
   if(st==null||st>100000||km>200||kc>10000)return null;return {d:d,steps:Math.round(st),km:km,kcal:kc==null?null:Math.round(kc)};}
 function wTake(t){var o=wParse(t);if(!o){toast("شغّل اختصار الساعة أولاً ثم أعد المحاولة");return;}var c=wGet(o.d);c.steps=o.steps;c.km=o.km;c.kcal=o.kcal;c.at=Date.now();
