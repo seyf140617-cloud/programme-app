@@ -685,6 +685,7 @@ details.fold{border-block:1px solid var(--line)}details.fold summary{padding-inl
 .seg button{height:46px}.psy{grid-template-columns:repeat(5,1fr);gap:6px}.psy button{height:46px;font-size:17px;text-align:center}
 .opt button[aria-pressed=true] small{color:var(--k)}.figs small{opacity:.85}.tag,.heat .hl{font-size:12px}
 .fld select,.fld input{font-size:16px}body.t-light{--ink3:#5A5A5A}body.t-light .tag.heavy{color:#A62A1E}
+.wbar{height:10px;border-radius:5px;background:var(--s3);overflow:hidden;margin:6px 0 10px}.wbar i{display:block;height:100%;background:var(--pc);border-radius:5px}
 </style>
 </head>
 <body>
@@ -1807,7 +1808,7 @@ function todayView(){
   // ماء + مكملات + وزن
   h+=sec("اليوم");
   h+=waterCard(id);
-  if(isT)h+=foodMini();
+  if(isT)h+=foodMini()+watchCard();
   if(dp.supps&&dp.supps.length){var sk="supp_"+id+"_"+getWK(0),sd=lsGet(sk)||[];
     h+='<div class="list"><div class="li"><span class="li-i">'+ic("pill",18)+'</span><span class="li-m"><span class="li-t">مكملات اليوم</span></span></div>';
     dp.supps.forEach(function(s,i){var on=sd.indexOf(i)>=0;h+='<button class="chk'+(on?' on':'')+'" onclick="togArr(\''+sk+'\','+i+')" aria-pressed="'+on+'" data-fk="sp-'+i+'"><span class="box">'+ic("check",16)+'</span><span class="ct">'+numify(s)+'</span></button>';});
@@ -1818,6 +1819,21 @@ function todayView(){
 function togArr(k,i){var a=lsGet(k)||[],p=a.indexOf(i);if(p>=0)a.splice(p,1);else a.push(i);lsSet(k,a);render();}
 function getW(day){return lsGet("water_"+day+"_"+getWK(0))||0;}
 function setW(day,n){var c=getW(day);lsSet("water_"+day+"_"+getWK(0),c>=n?n-1:n);render();}
+// ═══ الساعة: تطبيق الويب لا يقرأ Apple Santé مباشرة، فالاختصار ينسخ سطراً: PROGRAMME|التاريخ|الخطوات|كم|سعرات ═══
+function wGet(d){return lsGet("wch_"+(d||dateKey()))||{};}
+function wNum(t,int){t=String(t==null?"":t).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632;}).replace(/[\s\u00a0\u202f]/g,"");
+  if(int&&/^\d{1,3}([.,]\d{3})+$/.test(t))t=t.replace(/[.,]/g,"");var n=parseFloat(t.replace(",","."));return isFinite(n)&&n>=0?n:null;}
+function wParse(t){var a=String(t||"").trim().split("|");if(a[0].trim()!=="PROGRAMME"||a.length<5)return null;var d=a[1].trim();
+  if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>dateKey())return null;var st=wNum(a[2],true),km=wNum(a[3]),kc=wNum(a[4],true);
+  if(st==null||st>100000||km>200||kc>10000)return null;return {d:d,steps:Math.round(st),km:km,kcal:kc==null?null:Math.round(kc)};}
+function wTake(t){var o=wParse(t);if(!o){toast("شغّل اختصار الساعة أولاً ثم أعد المحاولة");return;}var c=wGet(o.d);c.steps=o.steps;c.km=o.km;c.kcal=o.kcal;c.at=Date.now();
+  if(lsSet("wch_"+o.d,c)){toast(o.d===dateKey()?"وصلت بيانات الساعة":"حُفظت بيانات يوم "+o.d);render();}}
+function wImport(){if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(wTake,function(){toast("اضغط «لصق» عندما يسألك الهاتف");});else toast("هذا المتصفح لا يسمح باللصق");}
+function wSet(k,v,lo,hi){var c=wGet(),n=wNum(v);if(v==="")delete c[k];else if(n==null||n<lo||n>hi){toast("القيمة غير صحيحة");render();return;}else c[k]=n;lsSet("wch_"+dateKey(),c);}
+function watchCard(){var c=wGet(),has=c.steps!=null,h='<section class="card"><div class="card-h">'+ic("heart-pulse",18)+'<span class="h3">الساعة</span>'+(has?'<span class="chip">'+N(c.steps+" / 8000")+' خطوة</span>':'')+'</div>';
+  if(has)h+='<div class="wbar"><i style="width:'+Math.min(100,c.steps/80)+'%"></i></div><p class="p">'+N(c.km==null?"–":r1(c.km))+' كم، و'+N(c.kcal==null?"–":c.kcal)+' سعرة (تقدير الساعة)</p>';
+  h+='<div class="g2" style="margin:12px 0"><label><span class="fl">نبض الراحة</span><span class="fld"><input type="number" inputmode="numeric" dir="ltr" placeholder="–" value="'+esc(c.rhr==null?"":c.rhr)+'" onchange="wSet(\'rhr\',this.value,30,150)" data-fk="wr"></span></label><label><span class="fl">ساعات النوم</span><span class="fld"><input type="number" step="0.25" inputmode="decimal" dir="ltr" placeholder="–" value="'+esc(c.slp==null?"":c.slp)+'" onchange="wSet(\'slp\',this.value,0,16)" data-fk="ws"></span></label></div>';
+  return h+'<button class="btn" style="width:100%" onclick="wImport()" data-fk="wi">'+(has?"حدّث من الساعة":"استورد من الساعة")+'</button></section>';}
 function waterCard(day){var c=getW(day),h='<section class="card"><div class="card-h">'+ic("droplets",18)+'<span class="h3">الماء — '+N("3.5")+' لتر</span><span class="chip">'+N(c*0.5+" / 3.5")+' ل</span></div><div class="cells">';
   for(var i=1;i<=7;i++)h+='<button class="cell'+(c>=i?' on':'')+'" onclick="setW(\''+day+'\','+i+')" aria-pressed="'+(c>=i)+'" aria-label="'+(i*500)+' مل" data-fk="w'+i+'">'+(c>=i?ic("check",16):N(i))+'</button>';
   return h+'</div><p class="cap" style="margin-top:8px">كل خانة = '+numify("500ml")+'</p></section>';}
