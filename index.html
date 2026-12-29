@@ -728,9 +728,9 @@ var MUSCLE_RANGES={
 
 var DAYS=[
   {id:"mon",label:"إثنين",sub:"علوي A",icon:"💪",color:"#FF6B35"},
-  {id:"tue",label:"ثلاثاء",sub:"استشفاء",icon:"💧",color:"#4ECDC4"},
+  {id:"tue",label:"ثلاثاء",sub:"كارديو",icon:"💧",color:"#4ECDC4"},
   {id:"wed",label:"أربعاء",sub:"سفلي A",icon:"🦵",color:"#45B7D1"},
-  {id:"thu",label:"خميس",sub:"استشفاء",icon:"💧",color:"#4ECDC4"},
+  {id:"thu",label:"خميس",sub:"دورات",icon:"💧",color:"#4ECDC4"},
   {id:"fri",label:"جمعة",sub:"علوي B",icon:"🏋️",color:"#96CEB4"},
   {id:"sat",label:"سبت",sub:"سفلي B",icon:"⚖️",color:"#F39C12"},
   {id:"sun",label:"أحد",sub:"راحة",icon:"😴",color:"#98D8C8"}
@@ -763,22 +763,25 @@ var P={
     anote:"تفعيل الكتف (Band ER) → صدر علوي ثقيل (Incline) → سحب عمودي (Pulldown) → ظهر وسط (Row) → صدر مستوٍ (Flat DB) → Neutral DB OHP → كتف جانبي → ترايسبس → بايسبس → Face Pulls. Shrugs انتقل للسبت.",
   },
   tue:{
-    title:"راحة نشطة",
-    sub:"🏊 سباحة + سونا + جاكوزي",
-    dur:"—",
+    title:"كارديو هادئ",
+    sub:"مشي مائل + سباحة خفيفة + سونا",
+    dur:"~75 دقيقة",
     color:"#4ECDC4",
-    note:"استشفاء نشط بين علوي A وعلوي B. لا تمرين مقاومة.",
+    hyb:true,
+    note:"يوم هجين هادئ بلا أثقال. المقياس هو الكلام: إن لم تستطع قول جملة كاملة فأبطئ. غداً تمرين الأرجل، فلا تُرهق نفسك.",
     warmup:false,
     supps:[],
     heavy:0,
     ex:[
-      {o:"1",n:"🏊 سباحة خفيفة",e:"Light Swim",s:"20–30 دقيقة",r:0,rir:"—",wt:"هادئ جداً",wc:"#4ECDC4",m:"استشفاء",tip:"مشي مائي / جري مائي / سباحة ظهر خفيفة / سباحة حرة هادئة جداً. تجنّب سباحة الصدر.",yt:"https://www.youtube.com/watch?v=5HLW2AI6zME",sc:0,sets:0,muscles:[],isNew:true},
-      {o:"1b",n:"🚶 سير منزلي (بديل اختياري)",e:"Home Treadmill — optional alternative",s:"20–25 دقيقة @ 5.2 كم/س، ميل 0%",r:0,rir:"—",wt:"Zone 2 — تستطيع الكلام أثناءه",wc:"#4ECDC4",m:"استشفاء",tip:"🎯 V22.0 — بديل منزلي للسباحة عند عدم توفر النادي. ميل 0% إلزامي (لا رفع ميل — يحمي ركبتك). 5.2 كم/س مشي سريع لا جري، صفر صدمة تقريباً. اختر هذا أو السباحة، لا الاثنين معاً.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
-      {o:"2",n:"🔥 سونا",e:"Sauna",s:"10–15 دقيقة",r:0,rir:"—",wt:"—",wc:"#FFA94D",m:"استشفاء",tip:"بعد السباحة.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
-      {o:"3",n:"❄️ جاكوزي بارد",e:"Cold Tub",s:"1–3 دقائق",r:0,rir:"—",wt:"—",wc:"#74C0FC",m:"استشفاء",tip:"1-3 دقائق فقط. اشرب ماءً قبل وبعد.",yt:"",sc:0,sets:0,muscles:[],isNew:true}
+      {o:"1",n:"إحماء بالمشي",e:"Warm-up Treadmill Walk",s:"5 دقائق — مشي بطيء بلا ميل",r:0,rir:"—",wt:"—",wc:"#4ECDC4",m:"كارديو",tip:"ابدأ بهدوء.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
+      {o:"2",n:"مشي مائل في النادي",e:"Incline Treadmill Walk",s:"30 دقيقة — 5 إلى 5.5 كم/س، ميل 3–5% (صفر إن شعرت بالركبة)",r:0,rir:"—",wt:"—",wc:"#4ECDC4",m:"كارديو",tip:"مشي لا جري.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
+      {o:"3",n:"سباحة خفيفة",e:"Light Swim",s:"15 دقيقة — حرة هادئة وظهر، بلا سباحة صدر",r:0,rir:"—",wt:"—",wc:"#4ECDC4",m:"كارديو",tip:"هادئة جداً.",yt:"https://www.youtube.com/watch?v=5HLW2AI6zME",sc:0,sets:0,muscles:[],isNew:true},
+      {o:"4",n:"سونا",e:"Sauna",s:"10–15 دقيقة — اشرب الماء قبلها وبعدها",r:0,rir:"—",wt:"—",wc:"#FFA94D",m:"كارديو",tip:"بعد السباحة.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
+      {o:"5",n:"جاكوزي بارد (اختياري)",e:"Cold Tub",s:"1–3 دقائق",r:0,rir:"—",wt:"—",wc:"#74C0FC",m:"كارديو",tip:"بعد السونا.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
+      {o:"6",n:"بديل المنزل: مشي بلا ميل",e:"Home Treadmill",s:"30 دقيقة — 5.2 كم/س، بدلاً من النادي كله",r:0,rir:"—",wt:"—",wc:"#4ECDC4",m:"كارديو",tip:"اختر النادي أو المنزل، لا الاثنين.",yt:"",sc:0,sets:0,muscles:[],isNew:true}
     ],
     abs:null,
-    anote:"يوم استشفاء بين علوي A وB — لا مقاومة."
+    anote:"كارديو هادئ بين علوي A وسفلي A — بلا مقاومة."
   },
   wed:{
     title:"سفلي A",
@@ -808,22 +811,25 @@ var P={
     anote:"TKE تفعيل إلزامي → Box Squat → Leg Press (قدمين مرتفعتين) → Power Squat → Hip Thrust → Seated Leg Curl → Standing Calf → Farmer's Carry (بالمسافة، بدون RIR).",
   },
   thu:{
-    title:"راحة نشطة",
-    sub:"🏊 سباحة + سونا + جاكوزي",
-    dur:"—",
+    title:"دورات سريعة",
+    sub:"دورات على السير + سباحة خفيفة + سونا",
+    dur:"~65 دقيقة",
     color:"#4ECDC4",
-    note:"استشفاء نشط بين علوي A وعلوي B. لا تمرين مقاومة.",
+    hyb:true,
+    note:"يوم القلب: الدقيقة القوية صعبة (8 من 10) لكن تحت السيطرة. ارفع الميل بدل الجري لحماية الركبة. بعد أسبوعين مريحين أضف دورة واحدة، حتى 8 دورات. توقف فوراً عند ألم في الصدر أو دوخة أو ألم في الركبة.",
     warmup:false,
     supps:[],
     heavy:0,
     ex:[
-      {o:"1",n:"🏊 سباحة خفيفة",e:"Light Swim",s:"20–30 دقيقة",r:0,rir:"—",wt:"هادئ جداً",wc:"#4ECDC4",m:"استشفاء",tip:"مشي مائي / جري مائي / سباحة ظهر خفيفة / سباحة حرة هادئة جداً. تجنّب سباحة الصدر.",yt:"https://www.youtube.com/watch?v=5HLW2AI6zME",sc:0,sets:0,muscles:[],isNew:true},
-      {o:"1b",n:"🚶 سير منزلي (بديل اختياري)",e:"Home Treadmill — optional alternative",s:"20–25 دقيقة @ 5.2 كم/س، ميل 0%",r:0,rir:"—",wt:"Zone 2 — تستطيع الكلام أثناءه",wc:"#4ECDC4",m:"استشفاء",tip:"🎯 V22.0 — بديل منزلي للسباحة عند عدم توفر النادي. ميل 0% إلزامي (لا رفع ميل — يحمي ركبتك). 5.2 كم/س مشي سريع لا جري، صفر صدمة تقريباً. اختر هذا أو السباحة، لا الاثنين معاً.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
-      {o:"2",n:"🔥 سونا",e:"Sauna",s:"10–15 دقيقة",r:0,rir:"—",wt:"—",wc:"#FFA94D",m:"استشفاء",tip:"بعد السباحة.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
-      {o:"3",n:"❄️ جاكوزي بارد (الأفضل تأجيله)",e:"Cold Tub",s:"1–3 دقائق",r:0,rir:"—",wt:"—",wc:"#74C0FC",m:"استشفاء",tip:"V25 — الأفضل أن تتجنبه اليوم (اليوم التالي لتمرين الأرجل)، ولا تستعمله أبداً مباشرة بعد الأثقال: الماء البارد بعد التمرين ينقص نمو العضلات (Roberts 2015، Fyfe 2019، Piñero 2024). بديل: الأحد.",yt:"",sc:0,sets:0,muscles:[],isNew:true}
+      {o:"1",n:"إحماء بالمشي",e:"Warm-up Treadmill Walk",s:"8 دقائق — ارفع السرعة تدريجياً",r:0,rir:"—",wt:"—",wc:"#4ECDC4",m:"كارديو",tip:"لا تبدأ الدورات بارداً.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
+      {o:"2",n:"6 دورات سريعة",e:"Treadmill Intervals",s:"6 مرات: دقيقة قوية (مشي سريع بميل) ثم دقيقتان بطيئتان",r:0,rir:"—",wt:"—",wc:"#4ECDC4",m:"كارديو",tip:"ميل أعلى لا جري.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
+      {o:"3",n:"تهدئة",e:"Cool-down Treadmill Walk",s:"5 دقائق — مشي بطيء بلا ميل",r:0,rir:"—",wt:"—",wc:"#4ECDC4",m:"كارديو",tip:"حتى يهدأ النفس.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
+      {o:"4",n:"سباحة خفيفة (اختياري)",e:"Light Swim",s:"10–15 دقيقة — هادئة جداً، بلا سباحة صدر",r:0,rir:"—",wt:"—",wc:"#4ECDC4",m:"كارديو",tip:"غداً علوي B، فلا تُجهد الكتف.",yt:"https://www.youtube.com/watch?v=5HLW2AI6zME",sc:0,sets:0,muscles:[],isNew:true},
+      {o:"5",n:"سونا",e:"Sauna",s:"10–15 دقيقة — اشرب الماء قبلها وبعدها",r:0,rir:"—",wt:"—",wc:"#FFA94D",m:"كارديو",tip:"بعد السباحة.",yt:"",sc:0,sets:0,muscles:[],isNew:true},
+      {o:"6",n:"بديل المنزل: مشي بلا ميل",e:"Home Treadmill",s:"30 دقيقة — 5.2 كم/س، بدلاً من النادي كله",r:0,rir:"—",wt:"—",wc:"#4ECDC4",m:"كارديو",tip:"اختر النادي أو المنزل، لا الاثنين.",yt:"",sc:0,sets:0,muscles:[],isNew:true}
     ],
     abs:null,
-    anote:"يوم استشفاء بين علوي A وB — لا مقاومة."
+    anote:"دورات بين سفلي A وعلوي B — بلا مقاومة. بلا ماء بارد: اليوم التالي للأرجل."
   },
   fri:{
     title:"علوي B",
@@ -1796,8 +1802,8 @@ function todayView(){
     h+='</div>';
     if(dp.abs&&dp.abs.length){h+='<div class="list">';dp.abs.forEach(function(a,ai){var c=chkOf(id,"a"+ai);h+='<div class="li pr'+(c>0?' fin':c<0?' skp':'')+'"><span class="pm"><span class="li-i">'+ic("target",18)+'</span><span class="li-m"><span class="li-t">'+exName(a.n)+'</span><span class="pl-meta"><span class="tgt">'+numify(a.s)+'</span></span></span></span>'+ckBtns(id,"a"+ai,a.n)+'</div>';});h+='</div>';}
   }else{
-    var rk="rec_"+id+"_"+getWK(0),rd=lsGet(rk)||[];
-    h+=sec("استشفاء اليوم","علّم ما أنجزته");
+    var rk="rec_"+id+(dp.hyb?"h":"")+"_"+getWK(0),rd=lsGet(rk)||[];
+    h+=sec(dp.hyb?"حصة اليوم":"استشفاء اليوم","علّم ما أنجزته");
     h+='<div class="list">';
     dp.ex.forEach(function(ex,i){if(ex.sc>0)return;var on=rd.indexOf(i)>=0;
       h+='<button class="chk'+(on?' on':'')+'" onclick="togArr(\''+rk+'\','+i+')" aria-pressed="'+on+'" data-fk="rc-'+i+'"><span class="box">'+ic("check",16)+'</span><span class="rci">'+ic(recIc(ex.e),20)+'</span><span class="ct">'+numify(ex.n)+'<span class="li-s" style="display:block">'+numify(ex.s)+'</span></span></button>';});
