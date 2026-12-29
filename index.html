@@ -680,6 +680,11 @@ details.fold{border-block:1px solid var(--line)}details.fold summary{padding-inl
 .btn.no[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .hero{background:var(--pc);color:var(--k);border-radius:36px}.hero-k,.hero-s{color:var(--k)}.hero-t{font:900 84px/1 var(--fx)}.hero-t .n{font:inherit}.hero .bgplate{opacity:.12}.hero .bgplate .b{fill:var(--k)}
 .kpi{background:none;padding:0}.kpi .v{font:900 48px/1 var(--fx)}.kpi .v .n{font:inherit}
+/* مراجعة الواجهة: مساحات اللمس والتباين */
+.dots button{position:relative}.dots button::after{content:"";position:absolute;inset:-18px -1px}
+.seg button{height:46px}.psy{grid-template-columns:repeat(5,1fr);gap:6px}.psy button{height:46px;font-size:17px;text-align:center}
+.opt button[aria-pressed=true] small{color:var(--k)}.figs small{opacity:.85}.tag,.heat .hl{font-size:12px}
+.fld select,.fld input{font-size:16px}body.t-light{--ink3:#5A5A5A}body.t-light .tag.heavy{color:#A62A1E}
 </style>
 </head>
 <body>
@@ -1075,7 +1080,7 @@ function checkDeload(){
     var hist=get1RMHistory(lift.day,lift.idx);
     var w0=hist[5].rm,w1=hist[4].rm,w2=hist[3].rm;
     if(w0>0&&w1>0&&w2>0&&w0<w1&&w1<w2){
-      alerts.push("📉 "+lift.name+" — انخفاض أداء أسبوعين متتاليين");
+      alerts.push("📉 "+P[lift.day].ex[lift.idx].e+" — انخفاض أداء أسبوعين متتاليين");
       rmDropCount++;
     }
   });
@@ -1083,7 +1088,7 @@ function checkDeload(){
   // 2. Psych Score — V14 جديد: يدخل في القرار
   var sv=lsGet("sv20_1")||{};
   var psych=sv.psych||{energy:5,drive:5,sleep:5};
-  var psychTotal=psych.energy+psych.drive+psych.sleep;
+  var psychTotal=PSYOK?psych.energy+psych.drive+psych.sleep:30;
   if(psychTotal<=15){
     alerts.push("🧠 التقييم النفسي منخفض جداً ("+psychTotal+"/30)");
     recommendations.push("طاقة أو نوم أو دافعية منهكة");
@@ -1652,10 +1657,11 @@ function setTheme(t){THEME=t;try{localStorage.setItem("theme",t);}catch(e){}appl
 // ── الحالة ──
 var SV=lsGet("sv20_1")||{};
 var PSY=SV.psych||{energy:5,drive:5,sleep:5};
+var PSYOK=!!SV.psyOk||(PSY.energy!==5||PSY.drive!==5||PSY.sleep!==5);
 var BW=lsGet("bodyweight")||SV.bw||73.3;
 var S={tab:"today",day:todayId(),pday:todayId(),more:null,lift:"mon:1",open:{},sess:null,act:null,draft:{},finish:null,tip:false};
 try{var lt=localStorage.getItem("ui_tab");if(lt&&/^(today|plan|food|prog|more)$/.test(lt))S.tab=lt;}catch(e){}
-function saveSV(){lsSet("sv20_1",{day:S.day,psych:PSY,bw:BW});}
+function saveSV(){lsSet("sv20_1",{day:S.day,psych:PSY,psyOk:PSYOK,bw:BW});}
 
 // ── سجلات ──
 function done(e){return !!e&&e.kg!==""&&e.kg!=null&&e.reps!==""&&e.reps!=null;}
@@ -2058,7 +2064,7 @@ function barChart(vals){var W=320,H=90,n=vals.length,mx=Math.max.apply(null,vals
   vals.forEach(function(v,i){var bh=v?Math.max(3,v/mx*H):2;h+='<rect class="'+(i===n-1?'last':'')+'" x="'+(i*(bw+6)).toFixed(1)+'" y="'+(H-bh).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="3"/>';});
   h+='</g>';vals.forEach(function(v,i){if(v&&(i===n-1||v===mx))h+='<text x="'+(i*(bw+6)+bw/2).toFixed(1)+'" y="'+(H+13)+'" text-anchor="middle">'+(v>=1000?(v/1000).toFixed(1)+"k":v)+'</text>';});return h+'</svg>';}
 function doneVolume(){var v={};Object.keys(P).forEach(function(d){P[d].ex.forEach(function(ex,i){if(!ex.muscles||!ex.sc||ex.isActivation)return;var n=Math.min(ex.sc,doneN(d,i,0));ex.muscles.forEach(function(m){v[m]=(v[m]||0)+n;});});});return v;}
-function setPsy(k,v){PSY[k]=v;saveSV();DL=null;render();}
+function setPsy(k,v){PSY[k]=v;PSYOK=true;saveSV();DL=null;render();}
 function progView(){
   var h='<header class="bar-top"><div class="t"><div class="eyebrow">آخر 8 أسابيع</div><div class="h1">التقدم</div></div></header>';
   var trainDays=DAYS.filter(function(d){return isTrain(d.id);}),tw=trainDays.filter(function(d){return trainedOn(d.id,0);}).length;
@@ -2089,9 +2095,9 @@ function progView(){
   // Deload + نفسي
   var dl=dlNow(),tot=PSY.energy+PSY.drive+PSY.sleep,st=dl.score>=3?"bad":dl.score>=1?"warn":"ok";
   h+=sec("الجاهزية","يدخل في قرار Deload");
-  h+='<section class="card"><div class="gauge"><span class="big '+(st==="bad"?"z-low":st==="warn"?"z-high":"z-ok")+'">'+N(dl.score+"/6")+'</span><span><b class="h3">'+(st==="bad"?"Deload مطلوب":st==="warn"?"راقب الأسبوع":"الأداء مستقر")+'</b><span class="cap" style="display:block">'+numify("مؤشر يجمع: هبوط 1RM · التقييم النفسي ("+tot+"/30) · Volume Load")+'</span></span></div>';
+  h+='<section class="card"><div class="gauge"><span class="big '+(st==="bad"?"z-low":st==="warn"?"z-high":"z-ok")+'">'+N(dl.score+"/6")+'</span><span><b class="h3">'+(st==="bad"?"Deload مطلوب":st==="warn"?"راقب الأسبوع":"الأداء مستقر")+'</b><span class="cap" style="display:block">'+numify("مؤشر يجمع: هبوط 1RM · التقييم النفسي ("+(PSYOK?tot+"/30":"لم تُدخله بعد")+") · Volume Load")+'</span></span></div>';
   [["energy","الطاقة","zap"],["drive","الرغبة في التمرين","dumbbell"],["sleep","جودة النوم","bed"]].forEach(function(r){
-    h+='<div style="margin-top:14px"><div class="row2" style="margin-bottom:6px"><span class="h3">'+r[1]+'</span>'+N(PSY[r[0]]+"/10")+'</div><div class="psy">';for(var n=1;n<=10;n++)h+='<button aria-pressed="'+(PSY[r[0]]===n)+'" onclick="setPsy(\''+r[0]+'\','+n+')" aria-label="'+r[1]+' '+n+'" data-fk="ps'+r[0]+n+'">'+n+'</button>';h+='</div></div>';});
+    h+='<div style="margin-top:14px"><div class="row2" style="margin-bottom:6px"><span class="h3">'+r[1]+'</span>'+N(PSYOK?PSY[r[0]]+"/10":"–")+'</div><div class="psy">';for(var n=1;n<=10;n++)h+='<button aria-pressed="'+(PSYOK&&PSY[r[0]]===n)+'" onclick="setPsy(\''+r[0]+'\','+n+')" aria-label="'+r[1]+' '+n+'" data-fk="ps'+r[0]+n+'">'+n+'</button>';h+='</div></div>';});
   h+='</section>';
   // وزن الجسم
   var L=bwLog(),ks=Object.keys(L).sort().slice(-10);
