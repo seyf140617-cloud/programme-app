@@ -62,7 +62,7 @@ body.minimal [class*="d-"],body.minimal #app{--rgb:243,242,238;--pc:#F3F2EE;--pc
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--fa);direction:rtl;min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--fa);min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
 button:disabled{cursor:default;opacity:.45}
 input,select{font:inherit;color:inherit}
@@ -228,7 +228,7 @@ details.fold .fb{padding:0 14px 14px}
 .has-rest .sess-body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 190px)}
 .xh .k{font-size:13px;font-weight:700;color:var(--pct)}
 .xh h1{margin-top:2px;font-size:25px;font-weight:700;line-height:1.3;text-wrap:pretty}
-.xh .en{display:block;margin-top:2px;font-size:13px;color:var(--ink3);text-align:right}
+.xh .en{display:block;margin-top:2px;font-size:13px;color:var(--ink3);text-align:start}
 .xh .mus{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13.5px;color:var(--ink2)}
 .xh .mus .ic{color:var(--pct)}
 .tgts{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:6px}
@@ -280,7 +280,7 @@ details.fold .fb{padding:0 14px 14px}
 .ring .tr{fill:none;stroke:var(--s4);stroke-width:5}
 .ring .ar{fill:none;stroke:var(--pc);stroke-width:5;stroke-linecap:round}
 .rest .tm{flex:1;min-width:0}
-.rest .tm b{display:block;font:700 40px/1 var(--fn);font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.rest .tm b{display:block;font:700 40px/1 var(--fn);font-variant-numeric:tabular-nums;direction:ltr;text-align:right}[dir=ltr] .rest .tm b{text-align:left}
 .rest .tm>span{display:block;margin-top:3px;font-size:13px;color:var(--ink3)}
 .rest .tb{display:flex;gap:6px}
 .rest .tb button{display:grid;place-items:center;min-width:46px;height:46px;padding:0 6px;border-radius:var(--r2);background:var(--s4);font:700 14px var(--fn)}
@@ -557,7 +557,9 @@ body.t-light{--bg:#fff;--s1:#F2F2F2;--s2:#E9E9E9;--s3:#DEDEDE;--s4:#CFCFCF;--lin
 .huge .n,.huge .lat{font:inherit}
 .field .hs{position:relative;margin-top:8px;max-width:320px}
 .figs{position:relative;display:flex;gap:26px;margin-top:20px}
-.figs b{display:block;font:900 50px/.95 var(--fx);direction:ltr;text-align:right;letter-spacing:-.01em}
+.figs b{display:block;font:900 50px/.95 var(--fx);direction:ltr;text-align:right;letter-spacing:-.01em}[dir=ltr] .figs b{text-align:left}[dir=ltr] .nt{font-size:11px}
+.dur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dur button{min-height:52px;border-radius:var(--r2);background:var(--s2);color:var(--ink);text-align:center;font:700 20px/1.1 var(--fn)}.dur small{display:block;font:500 12.5px/1.4 var(--fa)}.dur button[aria-pressed=true]{background:var(--pc);color:var(--k)}
+
 .figs small{font-size:28px;opacity:.6}
 .figs span{font-size:14px;font-weight:700}
 .field .meter-b{position:relative;margin-top:18px;gap:4px}
@@ -695,7 +697,7 @@ details.fold{border-block:1px solid var(--line)}details.fold summary{padding-inl
 <div class="splash" id="splash" aria-hidden="true"><img src="icons/icon-512.png" alt=""><b>PROGRAMME</b></div>
 <div id="app"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
+<script type="text/plain" id="src">
 
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){try{toast("تعذّر الحفظ على هذا الجهاز");}catch(x){}return false;}}
@@ -1126,6 +1128,8 @@ function checkDeload(){
   // 3. Volume Load drop — إذا انخفض Load في تمرينين رئيسيين متتاليين
   var loadDropCount=0;
   majorLifts.forEach(function(lift){
+    // حصة قصيرة = حجم أقل باختيارك، لا علامة تعب
+    if(lsGet("dur_"+lift.day+"_"+getWK(0))||lsGet("dur_"+lift.day+"_"+getWK(1)))return;
     var l0=getWeeklyLoad(lift.day,lift.idx,0);
     var l1=getWeeklyLoad(lift.day,lift.idx,1);
     var l2=getWeeklyLoad(lift.day,lift.idx,2);
@@ -1146,7 +1150,7 @@ function getKPI(){try{var raw=lsGet(getKPIMonth());return raw?JSON.parse(raw):{}
 function saveKPI(field,val){var k=getKPI();k[field]=val;lsSet(getKPIMonth(),JSON.stringify(k));}
 function uKPI(field,val){saveKPI(field,val);}
 var IC={"dumbbell":"<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/><path d=\"m2.5 21.5 1.4-1.4\"/><path d=\"m20.1 3.9 1.4-1.4\"/><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/><path d=\"m9.6 14.4 4.8-4.8\"/>","calendar-days":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","person-standing":"<circle cx=\"12\" cy=\"5\" r=\"1\"/><path d=\"m9 20 3-6 3 6\"/><path d=\"m6 8 6 2 6-2\"/><path d=\"M12 10v4\"/>","book-open":"<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","chevron-up":"<path d=\"m18 15-6-6-6 6\"/>","chevron-left":"<path d=\"m15 18-6-6 6-6\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","minus":"<path d=\"M5 12h14\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","trophy":"<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>","zap":"<path d=\"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z\"/>","external-link":"<path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/>","circle-play":"<path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>","download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","droplets":"<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/><path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\"/><path d=\"m14.5 12.5 2-2\"/><path d=\"m11.5 9.5 2-2\"/><path d=\"m8.5 6.5 2-2\"/><path d=\"m17.5 15.5 2-2\"/>","heart-pulse":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/><path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>","pill":"<path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z\"/><path d=\"m8.5 8.5 7 7\"/>","utensils":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>","waves":"<path d=\"M2 12q2.5 2 5 0t5 0 5 0 5 0\"/><path d=\"M2 19q2.5 2 5 0t5 0 5 0 5 0\"/><path d=\"M2 5q2.5 2 5 0t5 0 5 0 5 0\"/>","snowflake":"<path d=\"m10 20-1.25-2.5L6 18\"/><path d=\"M10 4 8.75 6.5 6 6\"/><path d=\"m14 20 1.25-2.5L18 18\"/><path d=\"m14 4 1.25 2.5L18 6\"/><path d=\"m17 21-3-6h-4\"/><path d=\"m17 3-3 6 1.5 3\"/><path d=\"M2 12h6.5L10 9\"/><path d=\"m20 10-1.5 2 1.5 2\"/><path d=\"M22 12h-6.5L14 15\"/><path d=\"m4 10 1.5 2L4 14\"/><path d=\"m7 21 3-6-1.5-3\"/><path d=\"m7 3 3 6h4\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","list-checks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","contrast":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 18a6 6 0 0 0 0-12v12z\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","brain":"<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4\"/><path d=\"M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294\"/><path d=\"M17.996 5.125a4 4 0 012.526 5.77\"/><path d=\"M18 18a4 4 0 002-7.465\"/><path d=\"M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517\"/><path d=\"M6 18a4 4 0 01-2-7.465\"/><path d=\"M6.004 5.125a4 4 0 00-2.526 5.77\"/>","bed":"<path d=\"M2 4v16\"/><path d=\"M2 8h18a2 2 0 0 1 2 2v10\"/><path d=\"M2 17h20\"/><path d=\"M6 8v9\"/>","hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>"};
-function ic(n,s,c){s=s||20;return '<svg class="ic'+(c?" "+c:"")+'" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(IC[n]||"")+'</svg>';}
+function ic(n,s,c){s=s||20;if(LANG==="fr")n={"chevron-left":"chevron-right","chevron-right":"chevron-left","arrow-l":"arrow-r","arrow-r":"arrow-l"}[n]||n;return '<svg class="ic'+(c?" "+c:"")+'" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(IC[n]||"")+'</svg>';}
 // ── اتجاه النص (BiDi) ──
 // الأرقام والعبارات اللاتينية تُعزل كوحدات LTR كي لا تنقلب داخل الجملة العربية:
 //   «4 × 6–8» لا تصير «8–6 × 4» · «V20.1» لا تصير «20.1V» · «(J Strength Cond Res 24:1782)» تبقى متماسكة
@@ -1160,13 +1164,15 @@ function bidiRun(r){
   while((m=BDIG.exec(r))){o+=esc(r.slice(l,m.index))+'<span class="n">'+esc(m[0])+'</span>';l=m.index+m[0].length;}
   return '<bdi class="lat">'+o+esc(r.slice(l))+'</bdi>';
 }
-function txt(t){return esc(t).replace(/→/g,"←");}   // السهم خارج المقاطع اللاتينية يتّجه مع اتجاه القراءة (يسار)
+function txt(t){return LANG==="fr"?esc(t):esc(t).replace(/→/g,"←");}   // السهم خارج المقاطع اللاتينية يتّجه مع اتجاه القراءة (يسار)
 var EMO=/(?:[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u26A1\u2B50]\uFE0F?\s*)+/gu;
 function noEmo(s){return String(s==null?"":s).replace(EMO,"");}
 var RECI=[[/swim/i,"waves"],[/treadmill/i,"activity"],[/sauna/i,"flame"],[/cold/i,"snowflake"],[/rest/i,"bed"]];
 function recIc(e){for(var i=0;i<RECI.length;i++)if(RECI[i][0].test(e||""))return RECI[i][1];return "heart-pulse";}
 function numify(s){
   s=noEmo(s);
+  // الفرنسية: لا حاجة لعزل الاتجاه، تُلفّ الأرقام وحدها كي تنكسر السطور بين الكلمات
+  if(LANG==="fr")return esc(s).replace(/&[a-z]+;|[~≈+]?\d+(?:[.,:]\d+)*[%°]?(?:\s?[×–\/-]\s?\d+(?:[.,:]\d+)*[%°]?)*/g,function(m){return m.charAt(0)==="&"?m:'<span class="n">'+m+'</span>';});
   var o="",l=0,m;BRUN.lastIndex=0;
   while((m=BRUN.exec(s))){o+=txt(s.slice(l,m.index))+bidiRun(m[0]);l=m.index+m[0].length;}
   return o+txt(s.slice(l));
@@ -1181,7 +1187,7 @@ function exName(s){
 }
 // سطر الاسم الإنجليزي: يُحذف عندما يتضمّنه عنوان التمرين أصلاً (تكرار بلا فائدة)
 function enLine(ex){
-  if(ex.fr)return '<span class="ex-en" dir="ltr">'+esc(ex.fr)+"</span>";
+  if(ex.fr)return ex.fr===ex.n?"":'<span class="ex-en" dir="ltr">'+esc(ex.fr)+"</span>";
   var core=function(t){return String(t||"").replace(/\s*\([^)]*\)/g,"").replace(/\s+/g," ").trim().toLowerCase();};
   var n=core(ex.n),e=core(ex.e);
   return(!e||n.indexOf(e)>=0)?"":'<span class="ex-en" dir="ltr">'+esc(ex.e)+"</span>";
@@ -1192,7 +1198,7 @@ function mt(html,icon,cls){return '<span class="mi'+(cls?" "+cls:"")+'">'+(icon?
 function rl(sec){if(!sec||sec===0)return null;if(sec<60)return sec+" ث";var m=Math.floor(sec/60),s=sec%60;return (s?m+":"+pd(s):""+m)+" د";}
 
 // مقياس شدّة الحمل (يُشتق من نص التصنيف نفسه ولا يضيف معلومة جديدة)
-function loadLevel(wt){var s=String(wt||"");if(s.indexOf("ثقيل")>=0&&s.indexOf("متوسط")>=0)return 3;if(s.indexOf("ثقيل")>=0)return 4;if(s.indexOf("متوسط")>=0)return 2;return 1;}
+function loadLevel(wt){var s=String(wt||"");if(s.toLowerCase().indexOf("ثقيل")>=0&&s.toLowerCase().indexOf("متوسط")>=0)return 3;if(s.toLowerCase().indexOf("ثقيل")>=0)return 4;if(s.toLowerCase().indexOf("متوسط")>=0)return 2;return 1;}
 function meter(n){var h='<span class="meter" aria-hidden="true">';for(var i=1;i<=4;i++)h+='<i'+(i<=n?' class="on"':"")+'></i>';return h+"</span>";}
 var MOB_QUICK=[
   {ar:"إطالة عضلة الورك الأمامية",en:"Hip Flexor Stretch",dur:"30 ثانية/جانب",sec:80,why:"يعالج قصر الورك من الجلوس الطويل في القيادة — أهم حركة لك",knee:"آمن — اركع على وسادة تحت الركبة"},
@@ -1580,8 +1586,8 @@ function fEdit(m,i){var e=nDay(S.fd)[m][i];if(!e)return;
   S.fadd={m:m,mode:"amount",edit:i};S.fp={id:e.id,q:e.q,u:e.u};render();}
 function recentIds(){return lsGet("frecent")||[];}
 function pushRecent(id){var r=recentIds().filter(function(x){return x!==id;});r.unshift(id);lsSet("frecent",r.slice(0,24));}
-function fNorm(t){return (t||"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").toLowerCase().trim();}
-function fMatch(f,q){if(!q)return true;q=q.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").toLowerCase();var n=f[1].replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").toLowerCase();return q.split(/\s+/).every(function(w){return n.indexOf(w)>=0;});}
+function fNorm(t){return (t||"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").toLowerCase().normalize("NFC").replace(/œ/g,"oe").replace(/[àâéèêëîïôûùüç]/g,function(c){return c.normalize("NFD").charAt(0);}).trim();}
+function fMatch(f,q){if(!q)return true;q=fNorm(q);var n=fNorm(f[1]);return q.split(/\s+/).every(function(w){return n.indexOf(w)>=0;});}
 function fRow(f){return '<button class="fr" onclick="fPick(\''+f[0]+'\')"><span class="li-m"><span class="li-t">'+esc(f[1])+(f[8]?' <small class="est">تقريبي</small>':'')+'</span><span class="li-s">'+esc(f[6][0][0])+' ('+N(f[6][0][1])+' غ) · '+N(Math.round(f[2]*f[6][0][1]/100))+' سعرة · '+numify("ب "+r1(f[3]*f[6][0][1]/100)+"غ")+'</span></span>'+ic("plus",18,"li-e")+'</button>';}
 function fResults(){var q=(S.fq||"").trim(),cat=S.fcat||"",h="",all=myFoods().concat(FOODS);
   if(!q&&!cat){var r=recentIds().map(foodById).filter(Boolean);if(r.length)h+='<div class="fgh">الأخيرة</div>'+r.slice(0,8).map(fRow).join("");
@@ -1683,6 +1689,7 @@ function saveCfg(){lsSet("cfg",CFG);}
 var THEME=(function(){var t=null;try{t=localStorage.getItem("theme");}catch(e){}return t==="minimal"||t==="light"?t:"dark";})();
 function applyTheme(){document.body.classList.toggle("t-light",THEME==="light");document.body.classList.toggle("minimal",THEME==="minimal");
   var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",THEME==="light"?"#EEF0F3":"#0C0D0F");}
+function setLang(l){if(l===LANG)return;try{localStorage.setItem("lang",l);}catch(e){}location.reload();}
 function setTheme(t){THEME=t;try{localStorage.setItem("theme",t);}catch(e){}applyTheme();render();}
 
 // ── الحالة ──
@@ -1698,9 +1705,34 @@ function saveSV(){lsSet("sv20_1",{day:S.day,psych:PSY,psyOk:PSYOK,bw:BW});}
 function done(e){return !!e&&e.kg!==""&&e.kg!=null&&e.reps!==""&&e.reps!=null;}
 // ترتيب العرض فقط: أرقام التمارين في التخزين لا تتغيّر، فلا تختلط الأوزان المسجّلة
 var ORD0={"mon": [0, 1, 2, 3, 4, 10, 5, 8, 6, 7], "wed": [0, 1, 2, 9, 3, 5, 10, 7], "fri": [0, 1, 11, 3, 4, 13, 5, 12, 7, 8, 9], "sat": [1, 10, 9, 3, 13, 14, 12, 11, 6, 7]},ORD={};
-function applySwaps(){Object.keys(ORD0).forEach(function(d){ORD[d]=ORD0[d].slice();var sw=lsGet(swapKey(d))||{};
-  Object.keys(BASE[d]).forEach(function(i){i=+i;var on=!!sw[i],n=BASE[d][i],o=P[d].ex[i],a=P[d].ex[ALT0+i];
-    o.sc=o.sets=on?0:n;a.sc=a.sets=on?n:0;if(on)ORD[d][ORD[d].indexOf(i)]=ALT0+i;});});}
+// مدة الحصة: لكل يوم ولكل أسبوع. PRI = ترتيب الأهمية (الإحماء المفصلي KEEP يبقى دائماً). لا تُحذف مجموعة مسجّلة أبداً.
+var PRI={mon:[1,2,4,5,6,3,7,8,10],wed:[1,5,2,10,9,3,7],fri:[11,1,3,13,5,8,9,12,4,7],sat:[1,10,13,3,6,9,14,12,11,7]},KEEP={mon:0,wed:0,fri:0},DROP={},EST={};
+var SC0={};Object.keys(ORD0).forEach(function(d){SC0[d]={};P[d].ex.forEach(function(e,i){e.s0=e.s;if(i<ALT0&&e.sc>0)SC0[d][i]=e.sc;});P[d].abs0=P[d].abs||[];});
+function durKey(d){return "dur_"+d+"_"+getWK(0);}
+function durOf(d){var v=+lsGet(durKey(d));return v===30||v===45||v===60?v:0;}
+function exMin(e,n){var two=/\/\s*(?:جانب|رجل|côté|jambe)/.test(e.s0)?2:1;return n?(n*45*two+(n-1)*(+e.r||60)+75)/60:0;}
+function fitDay(d,sw){var T=durOf(d),W=SC0[d],o={},u=T?6:10;DROP[d]=[];
+  var ix=function(i){return sw[i]&&P[d].ex[ALT0+i]?ALT0+i:i;},ex=function(i){return P[d].ex[ix(i)];},lg=function(i){return Math.min(W[i],doneN(d,ix(i),0));};
+  if(!T){Object.keys(W).forEach(function(i){u+=exMin(ex(+i),W[i]);});EST[d]=Math.round(u);return W;}
+  var all=(KEEP[d]!=null?[KEEP[d]]:[]).concat(PRI[d]),mx={30:5,45:6,60:8}[T];
+  // المسجّل أولاً، ثم الأساسي بمجموعتين، ثم تُزاد المجموعات، ثم تمارين إضافية إن بقي وقت
+  all.forEach(function(i){o[i]=i===KEEP[d]?Math.max(lg(i),T===30?1:2):lg(i);u+=exMin(ex(i),o[i]);});
+  var grow=function(i,n){n=Math.min(n,W[i]);if(n<=o[i])return;var x=exMin(ex(i),n)-exMin(ex(i),o[i]);if(u+x<=T){o[i]=n;u+=x;}};
+  var on=function(){return PRI[d].filter(function(i){return o[i]>0;}).length;};
+  PRI[d].forEach(function(i){if(on()<mx)grow(i,2);});
+  for(var n=3;n<=5;n++)PRI[d].forEach(function(i){if(o[i]>0)grow(i,n);});
+  PRI[d].forEach(function(i){if(!o[i])grow(i,2);});
+  PRI[d].forEach(function(i){if(!o[i])DROP[d].push(ix(i));});EST[d]=Math.round(u);return o;}
+function applySwaps(){Object.keys(ORD0).forEach(function(d){ORD[d]=ORD0[d].slice();var sw=lsGet(swapKey(d))||{},F=fitDay(d,sw),T=durOf(d);
+  Object.keys(SC0[d]).forEach(function(i){i=+i;var a=P[d].ex[ALT0+i],o=P[d].ex[i],on=!!(a&&sw[i]),n=F[i]||0;
+    [o,a].forEach(function(e,k){if(!e)return;var m=(k===1)===on?n:0;e.sc=e.sets=m;e.s=m?String(e.s0).replace(/^\d+/,m):e.s0;});
+    if(on)ORD[d][ORD[d].indexOf(i)]=ALT0+i;});
+  P[d].abs=P[d].abs0;if(T&&P[d].abs0.length){if(EST[d]+8<=T||P[d].abs0.some(function(_,k){return chkOf(d,"a"+k)!==0;}))EST[d]+=8;else P[d].abs=[];}});}
+function setDur(d,v){lsSet(durKey(d),v);applySwaps();DL=null;render();}
+function durBox(d){if(!ORD0[d])return "";var T=durOf(d),h='<section class="card"><div class="card-h">'+ic("timer",18)+'<span class="h3">كم من الوقت لديك؟</span></div><div class="dur">';
+  [30,45,60,0].forEach(function(v){h+='<button aria-pressed="'+(T===v)+'" onclick="setDur(\''+d+'\','+v+')" data-fk="du'+v+'">'+(v||"✓")+'<small>'+(v?"دقيقة":"كاملة")+'</small></button>';});
+  h+='</div>';if(T){h+='<p class="cap" style="margin-top:10px">'+numify("التمارين الأساسية فقط، حوالي "+EST[d]+" دقيقة مع الإحماء.")+(DROP[d].length?'<br>خارج وقت اليوم: '+DROP[d].map(function(i){return exName(P[d].ex[i].n);}).join(" · "):'')+'</p>';}
+  return h+'</section>';}
 applySwaps();
 function otherIdx(i){return i>=ALT0?i-ALT0:ALT0+i;}
 function togSwap(day,i){i=+i;var b=i>=ALT0?i-ALT0:i;
@@ -1714,7 +1746,7 @@ function histIdx(day,w){var o=logList(day).slice();P[day].ex.forEach(function(ex
 function altBox(day,i){i=+i;if(!P[day]||!BASE[day])return "";var a=P[day].ex[otherIdx(i)];
   if(!a)return P[day].ex[i].isActivation?'<p class="cap altn">بلا بديل: يحتاج مطاطًا فقط، لا آلة.</p>':"";
   var on=i>=ALT0;
-  return '<section class="altb"><div class="altk">'+(on?'أنت على البديل · التمرين الأصلي':'البديل إن كانت الآلة مشغولة')+'</div><div class="altr">'+(a.pic?'<img src="ex/'+a.pic+'-'+(a.rev?0:1)+'.jpg" alt="" loading="lazy">':a.gym?'<img src="ex/'+a.gym+'.jpg" alt="" loading="lazy">':'')+'<div class="altt"><b>'+exName(a.n)+'</b><span dir="ltr">'+esc(a.fr)+'</span></div></div><button class="btn ghost block" onclick="togSwap(\''+day+'\','+i+')" data-fk="sw'+i+'">'+ic("rotate-ccw",18)+'<span>'+(on?'ارجع إلى الأصلي':'استعمل البديل')+'</span></button></section>';}
+  return '<section class="altb"><div class="altk">'+(on?'أنت على البديل · التمرين الأصلي':'البديل إن كانت الآلة مشغولة')+'</div><div class="altr">'+(a.pic?'<img src="ex/'+a.pic+'-'+(a.rev?0:1)+'.jpg" alt="" loading="lazy">':a.gym?'<img src="ex/'+a.gym+'.jpg" alt="" loading="lazy">':'')+'<div class="altt"><b>'+exName(a.n)+'</b>'+(a.fr===a.n?'':'<span dir="ltr">'+esc(a.fr)+'</span>')+'</div></div><button class="btn ghost block" onclick="togSwap(\''+day+'\','+i+')" data-fk="sw'+i+'">'+ic("rotate-ccw",18)+'<span>'+(on?'ارجع إلى الأصلي':'استعمل البديل')+'</span></button></section>';}
 function logList(day){var o=[];P[day].ex.forEach(function(ex,i){if(ex.sc>0)o.push(i);});var q=ORD[day];
   return q?o.sort(function(a,b){var x=q.indexOf(a),y=q.indexOf(b);return (x<0?99+a:x)-(y<0?99+b:y);}):o;}
 function isAsst(ex){return !!ex&&ex.e==="Assisted Pull-up";}   // آلة المساعدة: وزن أقل = تقدّم
@@ -1730,10 +1762,10 @@ function prCount(){var c=0;DAYS.forEach(function(d){histIdx(d.id,0).forEach(func
 // ═══ المدرب الذكي — تدرّج مزدوج (Double Progression) ═══
 // يقرأ آخر أسبوع مسجّل قبل هذا الأسبوع ويقترح الوزن/التكرارات التالية. لا يغيّر أي بيانات.
 function repRange(ex){var m=String(ex.s||"").match(/×\s*(\d+)(?:\s*[–-]\s*(\d+))?/);if(!m)return null;var lo=+m[1];return {lo:lo,hi:m[2]?+m[2]:lo};}
-function isDB(ex){return /دمبل|DB|Dumbbell|Farmer/i.test((ex.n||"")+" "+(ex.e||""));}
+function isDB(ex){return ex.n==="Goblet squat"||/دمبل|DB|Dumbbell|Farmer|haltère/i.test((ex.n||"")+" "+(ex.e||""));}
 function isBar(ex){var e=ex.e||"";return /Barbell|Romanian Deadlift/i.test(e)&&!/Face Pulls/i.test(e);}
-function incOf(ex){if(isDB(ex))return 2;var w=String(ex.wt||"");if(w.indexOf("خفيف")>=0&&w.indexOf("متوسط")<0)return 1;return 2.5;}
-function swStart(ex){var s=String(ex.sw||"");var m=s.match(/(\d+(?:\.\d+)?)\s*[–-]\s*\d+(?:\.\d+)?\s*كغ/)||s.match(/(\d+(?:\.\d+)?)\s*كغ/);if(m)return +m[1];if(/وزن الجسم/.test(s))return 0;return null;}
+function incOf(ex){if(isDB(ex))return 2;var w=String(ex.wt||"").toLowerCase();if(w.indexOf("خفيف")>=0&&w.indexOf("متوسط")<0)return 1;return 2.5;}
+function swStart(ex){var s=String(ex.sw||"");var m=s.match(/(\d+(?:\.\d+)?)\s*[–-]\s*\d+(?:\.\d+)?\s*(?:كغ|kg)/)||s.match(/(\d+(?:\.\d+)?)\s*(?:كغ|kg)/);if(m)return +m[1];if(/وزن الجسم|Poids du corps/.test(s))return 0;return null;}
 function lastPrior(day,idx){for(var w=1;w<=8;w++){var s=setsW(day,idx,w).filter(done);if(s.length)return {w:w,sets:s};}return null;}
 var DL=null;function dlNow(){if(!DL)DL=checkDeload();return DL;}
 function suggest(day,idx){
@@ -1813,14 +1845,14 @@ function pickDay(id){S.spin=S.day!==id;S.day=id;saveSV();render();}
 function todayView(){
   var id=S.day,dp=P[id],di=dayInfo(id),isT=id===todayId(),tr=isTrain(id),h='';
   var T=dayTot(id),started=T.d>0||finCount(id)>0,full=T.t>0&&!logList(id).some(function(i){return isOpen(id,i);}),spin=S.spin;S.spin=0;
-  var du=(String(dp.dur||"").match(/~?\d+(?:[–-]\d+)?/)||[])[0],dt=new Date();
+  var du=ORD0[id]&&durOf(id)?"~"+EST[id]:(String(dp.dur||"").match(/~?\d+(?:[–-]\d+)?/)||[])[0],dt=new Date();
   h+='<section class="field"><svg class="bigplate'+(spin?' spin':'')+'" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="42"/><circle class="hole" cx="100" cy="100" r="13"/><path d="M100 26v22M100 152v22M26 100h22M152 100h22"/></svg>';
   h+='<header class="bar-top"><div class="t"><div class="eyebrow">'+(isT?"اليوم، "+esc(WDN[id])+" "+N(dt.getDate())+" "+esc(MONTHS[dt.getMonth()]):esc(WDN[id]))+'</div></div><button class="ib" onclick="go(\'more\',\'settings\')" aria-label="الإعدادات" data-fk="set">'+ic("sliders",20)+'</button></header>';
   h+='<h1 class="huge">'+numify(dp.title)+'</h1><p class="hs">'+numify(dp.sub)+'</p>';
   h+='<div class="figs">'+(du?'<div><b>'+esc(du)+'</b><span>دقيقة</span></div>':'')+(T.t?'<div><b>'+finCount(id)+'<small>/'+logList(id).length+'</small></b><span>تمارين</span></div><div><b>'+T.d+'<small>/'+T.t+'</small></b><span>مجموعة</span></div>':'<div><b>'+dp.ex.filter(function(e){return !(e.sc>0);}).length+'</b><span>'+(id==="sun"?"نشاط":"أنشطة")+'</span></div>')+'</div>';
   if(tr&&T.t){var bars='';logList(id).forEach(function(i){bars+='<i class="'+(isFin(id,i)?'on':chkOf(id,i)<0?'sk':'')+'"></i>';});
     h+='<div class="meter-b">'+bars+'</div><button class="btn go block" onclick="openSess(\''+id+'\')" data-fk="start">'+ic(full?"circle-check":"play",24)+'<span>'+(full?"راجع الجلسة":started?"أكمل الجلسة":"ابدأ الجلسة")+'</span></button>';}
-  h+='</section>'+weekStrip(id,"pickDay")+banners();
+  h+='</section>'+weekStrip(id,"pickDay")+durBox(id)+banners();
   if(dp.note)h+=note("",'info',nbr(dp.note));
   // الخطة
   if(tr&&T.t){
@@ -2068,7 +2100,7 @@ function pickPDay(id){S.pday=id;render();}
 function togOpen(k){S.open[k]=!S.open[k];render();}
 function planView(){
   var id=S.pday,dp=P[id],h='<header class="bar-top"><div class="t"><div class="eyebrow">البرنامج، '+esc(WDN[id])+'</div><div class="h1">'+numify(dp.title)+'</div><p class="hs">'+numify(dp.sub)+'</p></div></header>';
-  h+=weekStrip(id,"pickPDay");
+  h+=weekStrip(id,"pickPDay")+durBox(id);
   if(dp.warmup&&dp.warmup.length)h+='<details class="fold"><summary>'+ic("flame",18)+'<span>إحماء — '+N("5")+' دقائق</span>'+ic("chevron-down",18,"chev")+'</summary><div class="fb"><ul class="bul">'+dp.warmup.map(function(s){return '<li>'+numify(s)+'</li>';}).join("")+'</ul></div></details>';
   var lastG=null,open=false;
   (isTrain(id)?logList(id):dp.ex.map(function(_,i){return i;})).forEach(function(i,k){var ex=dp.ex[i];
@@ -2172,12 +2204,12 @@ function progView(){
 
 // ═══ الشاشة: المزيد ═══
 function go(tab,more){S.tab=tab;S.more=more||null;try{localStorage.setItem("ui_tab",tab);}catch(e){}window.scrollTo(0,0);render();}
-var MORE=[["body","الجسم والقياسات","ruler","المحيطات والقوة والتعافي — شهرياً"],["mob","الحركة","person-standing","حصة الأحد + الروتين السريع"],["rules","القواعد والتغذية","utensils","الأوزان الثقيلة · الوجبات · المكملات · الاستشفاء"],["refs","المراجع","book-open","مصادر موثّقة ومستوى الثقة"],["backup","النسخ الاحتياطي","save","احفظ واسترجع كل بياناتك"],["settings","الإعدادات","sliders","المظهر · الصوت · البار"]];
+var MORE=[["body","الجسم والقياسات","ruler","المحيطات والقوة والتعافي — شهرياً"],["mob","الحركة","person-standing","حصة الأحد + الروتين السريع"],["rules","القواعد والتغذية","utensils","الأوزان الثقيلة · الوجبات · المكملات · الاستشفاء"],["refs","المراجع","book-open","مصادر موثّقة ومستوى الثقة"],["backup","النسخ الاحتياطي","save","احفظ واسترجع كل بياناتك"],["settings","الإعدادات","sliders","اللغة · المظهر · الصوت · البار"]];
 function moreView(){
   if(S.more)return '<header class="bar-top"><button class="back" onclick="go(\'more\')" data-fk="bk0">'+ic("chevron-right",18)+'<span>المزيد</span></button></header>'+({hist:histView,recs:recView,photos:photoView,body:bodyView,mob:mobView,rules:rulesView,refs:refsView,backup:backupView,settings:settingsView}[S.more]||function(){return "";})();
   var h='<header class="bar-top"><div class="t"><div class="eyebrow">PROGRAMME</div><div class="h1">المزيد</div></div></header><div class="list">';
   MORE.forEach(function(m){h+='<button class="li" onclick="go(\'more\',\''+m[0]+'\')" data-fk="m'+m[0]+'"><span class="li-i">'+ic(m[2],20)+'</span><span class="li-m"><span class="li-t">'+m[1]+'</span><span class="li-s">'+m[3]+'</span></span>'+ic("chevron-left",18,"li-e")+'</button>';});
-  return h+'</div><section class="ver"><b>28</b><p class="cap">صور التمارين: free-exercise-db (Unlicense). التمارين بلا صورة: رسمة توضيحية.</p><p class="cap">'+numify("PROGRAMME 23 — تصميم وتطبيق جديدان. البرنامج والأوزان المسجّلة من V22.3.4 كما هي.")+'</p></section>';
+  return h+'</div><section class="ver"><b>30</b><p class="cap">صور التمارين: free-exercise-db (Unlicense). التمارين بلا صورة: رسمة توضيحية.</p><p class="cap">'+numify("PROGRAMME 23 — تصميم وتطبيق جديدان. البرنامج والأوزان المسجّلة من V22.3.4 كما هي.")+'</p></section>';
 }
 function kf(label,key,type,ph,unit,k){return '<label style="display:block"><span class="fl">'+label+'</span><span class="fld"><input '+(type==="text"?'type="text" dir="auto"':'type="number" inputmode="decimal" dir="ltr"')+' placeholder="'+esc(ph)+'" value="'+esc(k[key]||"")+'" onchange="uKPI(\''+key+'\',this.value)" aria-label="'+esc(label)+'" data-fk="k'+key+'">'+(unit?'<span class="u">'+unit+'</span>':'')+'</span></label>';}
 function bodyView(){var k=getKPI(),d=new Date(),h='<div class="h1">الجسم والقياسات</div><p class="cap">'+esc(MONTHS[d.getMonth()]+" "+d.getFullYear())+' — سجّل مرة في الشهر. إن لم تتحسن خلال '+N("6")+' أسابيع فهناك مشكلة.</p>';
@@ -2227,7 +2259,7 @@ function backupView(){var d=daysSince(lsGet("lastBackup"));
   h+=note("","info","في iPhone بيانات Safari وبيانات التطبيق المثبّت منفصلة: احفظ نسخة من أحدهما واسترجعها في الآخر."+(window.__persisted===true?"<br>التخزين محمي من الحذف التلقائي.":window.__persisted===false?"<br>المتصفح لم يمنح التخزين الدائم — احرص على النسخ.":""));
   return h;}
 function settingsView(){
-  var h='<div class="h1">الإعدادات</div>'+sec("المظهر")+'<div class="opt">';
+  var h='<div class="h1">الإعدادات</div>'+sec("اللغة")+'<div class="opt o2">'+[["ar","\u0627\u0644\u0639\u0631\u0628\u064a\u0629"],["fr","Français"]].map(function(x){return '<button aria-pressed="'+(LANG===x[0])+'" onclick="setLang(\''+x[0]+'\')" data-fk="lg'+x[0]+'"><span>'+x[1]+'</span></button>';}).join("")+'</div>'+sec("المظهر")+'<div class="opt">';
   [["dark","داكن","moon"],["light","فاتح","sun"],["minimal","Minimal","contrast"]].forEach(function(t){h+='<button aria-pressed="'+(THEME===t[0])+'" onclick="setTheme(\''+t[0]+'\')" data-fk="th'+t[0]+'">'+ic(t[2],22)+'<span>'+t[1]+'</span></button>';});
   h+='</div>'+sec("مؤقت الراحة")+'<div class="list">';
   [["sound","صوت نهاية الراحة","volume"],["vib","اهتزاز (حيث يدعمه الجهاز)","vibrate"]].forEach(function(o){h+='<div class="li"><span class="li-i">'+ic(o[2],18)+'</span><span class="li-m"><span class="li-t">'+o[1]+'</span></span><button class="tog" role="switch" aria-checked="'+!!CFG[o[0]]+'" aria-label="'+o[1]+'" onclick="CFG.'+o[0]+'=!CFG.'+o[0]+';saveCfg();render()" data-fk="cf'+o[0]+'"></button></div>';});
@@ -2415,19 +2447,19 @@ function shareSess(day){
   var dp=P[day],o=lsGet(sessKey(day))||{},mins=o.start?Math.round(((o.end||Date.now())-o.start)/60000):0,T=dayTot(day),vol=0,rows=[],prs=0;
   logList(day).forEach(function(i){var s=setsW(day,i,0).filter(done);if(!s.length)return;vol+=calcVolumeLoad(s);var b=s.reduce(function(m,x){return (+x.kg*+x.reps>+m.kg*+m.reps||(+x.kg===0&&+x.reps>+m.reps))?x:m;},s[0]);var pr=isPR(day,i)&&lastPrior(day,i);if(pr)prs++;rows.push([dp.ex[i].n,s.length+" × ",setTxt(b),pr]);});
   var cs=getComputedStyle(document.getElementById("app")),acc=(cs.getPropertyValue("--pc")||cs.getPropertyValue("--acc")||"#E5484D").trim(),ff=(getComputedStyle(document.body).fontFamily||"sans-serif");
-  var W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+  var FRL=LANG==="fr",W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
   x.fillStyle="#0E0F12";x.fillRect(0,0,W,H);
-  x.globalAlpha=.16;x.fillStyle=acc;x.beginPath();x.arc(W-60,140,330,0,7);x.fill();x.globalAlpha=1;
-  x.fillStyle="#0E0F12";x.beginPath();x.arc(W-60,140,95,0,7);x.fill();
-  try{x.direction="rtl";}catch(e){}x.textAlign="right";
-  var R=W-80,d=new Date();
+  x.globalAlpha=.16;x.fillStyle=acc;x.beginPath();x.arc(FRL?60:W-60,140,330,0,7);x.fill();x.globalAlpha=1;
+  x.fillStyle="#0E0F12";x.beginPath();x.arc(FRL?60:W-60,140,95,0,7);x.fill();
+  try{x.direction=FRL?"ltr":"rtl";}catch(e){}x.textAlign=FRL?"left":"right";
+  var R=FRL?80:W-80,d=new Date();
   x.fillStyle=acc;x.font="700 34px "+ff;x.fillText("PROGRAMME · "+WDN[day]+" "+d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(),R,120);
   x.fillStyle="#F4F4F5";x.font="700 76px "+ff;x.fillText(dp.title.replace(/\s+/g," ").slice(0,30),R,215);
   var K=[["المدة",mins+" د"],["الحجم",(vol>=1000?(vol/1000).toFixed(1)+"k":vol)+" كغ"],["المجموعات",T.d+"/"+T.t]];
-  K.forEach(function(k,i){var cx=R-i*320;x.fillStyle="#1B1D22";if(x.roundRect){x.beginPath();x.roundRect(cx-300,270,300,160,28);x.fill();}else x.fillRect(cx-300,270,300,160);
-    x.fillStyle="#9A9AA3";x.font="500 30px "+ff;x.fillText(k[0],cx-28,322);x.fillStyle="#F4F4F5";x.font="700 58px "+ff;x.fillText(k[1],cx-28,400);});
+  K.forEach(function(k,i){var cx=FRL?R+300+i*320:R-i*320,tx=FRL?cx-272:cx-28;x.fillStyle="#1B1D22";if(x.roundRect){x.beginPath();x.roundRect(cx-300,270,300,160,28);x.fill();}else x.fillRect(cx-300,270,300,160);
+    x.fillStyle="#9A9AA3";x.font="500 30px "+ff;x.fillText(k[0],tx,322);x.fillStyle="#F4F4F5";x.font="700 58px "+ff;x.fillText(k[1],tx,400);});
   var y=510;rows.slice(0,9).forEach(function(r){x.fillStyle=r[3]?acc:"#F4F4F5";x.font="600 36px "+ff;var nm=r[0].length>34?r[0].slice(0,33)+"…":r[0];x.fillText(nm,R,y);
-    try{x.direction="ltr";}catch(e){}x.textAlign="left";x.fillStyle="#9A9AA3";x.font="600 32px "+ff;x.fillText(r[2].indexOf("×")>0?r[2].replace(" × "," kg × "):r[2]+" reps",80,y);x.textAlign="right";try{x.direction="rtl";}catch(e){}
+    try{x.direction="ltr";}catch(e){}x.textAlign=FRL?"right":"left";x.fillStyle="#9A9AA3";x.font="600 32px "+ff;x.fillText(r[2].indexOf("×")>0?r[2].replace(" × "," kg × "):r[2]+" reps",FRL?W-80:80,y);x.textAlign=FRL?"left":"right";try{x.direction=FRL?"ltr":"rtl";}catch(e){}
     x.fillStyle="#26282E";x.fillRect(80,y+28,W-160,2);y+=86;});
   if(rows.length>9){x.fillStyle="#9A9AA3";x.font="500 30px "+ff;x.fillText("+ "+(rows.length-9)+" تمارين أخرى",R,y);}
   if(prs){x.fillStyle=acc;x.font="700 38px "+ff;x.fillText(prs+" رقم قياسي جديد",R,H-90);}
@@ -2443,6 +2475,1097 @@ render();
 
 // شاشة البداية: قصيرة، ولا تحجب اللمس
 (function(){var e=document.getElementById("splash");if(!e)return;setTimeout(function(){e.classList.add("off");setTimeout(function(){e.remove();},280);},450);})();
+</script>
+<script>
+// اللغة: العربية هي النص الأصلي ويعمل كما هو. الفرنسية: يُستبدل كل نص عربي من القاموس قبل التشغيل، فلا توجد نسختان من البرنامج.
+var LANG="ar";try{if(localStorage.getItem("lang")==="fr")LANG="fr";}catch(e){}
+var FR={"تعذّر الحفظ على هذا الجهاز":"Enregistrement impossible sur cet appareil",
+"صدر علوي":"Haut des pectoraux",
+"صدر سفلي":"Bas des pectoraux",
+"ظهر عرض":"Dos, largeur",
+"ظهر وسط":"Dos, épaisseur",
+"دلتا جانبي":"Épaule, côté",
+"دلتا أمامي":"Épaule, avant",
+"دلتا خلفي":"Épaule, arrière",
+"ترابيس":"Trapèzes",
+"رباعية":"Quadriceps",
+"أوتار":"Ischios",
+"أرداف":"Fessiers",
+"بطة الساق":"Mollets",
+"بايسبس":"Biceps",
+"ترايسبس":"Triceps",
+"بطن":"Abdos",
+"سواعد":"Avant-bras",
+"إثنين":"Lun",
+"علوي A":"Haut A",
+"ثلاثاء":"Mar",
+"كارديو":"Cardio",
+"أربعاء":"Mer",
+"سفلي A":"Bas A",
+"خميس":"Jeu",
+"دورات":"Intervalles",
+"جمعة":"Ven",
+"علوي B":"Haut B",
+"سبت":"Sam",
+"سفلي B":"Bas B",
+"أحد":"Dim",
+"راحة":"Repos",
+"صدر + ترايسبس أولوية · ظهر عرض · كتف جانبي":"Priorité pectoraux et triceps · largeur du dos · épaules, côté",
+"~90 دقيقة":"~90 min",
+"يوم علوي أول — صدر وترايسبس محور اليوم. الكتف الأيسر: راقبه في كل حركة سحب علوي.":"Premier jour haut du corps : pectoraux et triceps d’abord. Épaule gauche : surveille-la sur chaque tirage vers le haut.",
+"30% من وزن العمل × 8 تكرار":"30% de la charge de travail × 8 reps",
+"50% × 5 تكرار":"50% × 5 reps",
+"70% × 3 تكرار":"70% × 3 reps",
+"85% × 2 تكرار، ثم راحة دقيقتين قبل المجموعة الأولى الفعلية":"85% × 2 reps, puis 2 minutes de repos avant la première vraie série",
+"مقاومة خفيفة جداً":"Résistance très légère",
+"2 × 15/جانب":"2 × 15/côté",
+"خفيف جداً":"Très léger",
+"الكفة المدورة — وقائي":"Coiffe des rotateurs, prévention",
+"المرفق ملتصق بالجنب بزاوية 90°. أدر الساعد للخارج ببطء. إحماء لحماية الكتف، لا تمرين قوة.":"Coude collé au corps, à 90°. Tourne l’avant-bras vers l’extérieur, lentement. C’est un échauffement pour protéger l’épaule, pas un exercice de force.",
+"40–50 كغ":"40–50 kg",
+"ثقيل":"lourd",
+"صدر علوي + دلتا أمامي (مساعد)":"Haut des pectoraux + avant d’épaule (aide)",
+"المقعد بزاوية 30°. أنزل البار ببطء إلى أعلى الصدر. إن بقي لك أقل من تكرارين بعد المجموعة الأولى فخفّف الوزن فورًا.":"Banc à 30°. Descends la barre lentement vers le haut de la poitrine. S’il te reste moins de 2 reps après la première série, baisse la charge tout de suite.",
+"45–55 كغ":"45–55 kg",
+"متوسط–ثقيل":"Moyen à lourd",
+"ظهر عرض (Lats)":"Largeur du dos (Lats)",
+"اسحب نحو أعلى الصدر واعصر لوحي الكتف. لا تتأرجح بالجذع.":"Tire vers le haut de la poitrine et serre les omoplates. Ne balance pas le buste.",
+"35–45 كغ":"35–45 kg",
+"متوسط":"moyen",
+"اسحب نحو البطن والظهر مستقيم. اعصر لوحي الكتف ثانية.":"Tire vers le ventre, dos droit. Serre les omoplates une seconde.",
+"18–22 كغ لكل دمبل":"18–22 kg par haltère",
+"صدر سفلي + وسط":"Bas et milieu des pectoraux",
+"أنزل الدمبل حتى مستوى الصدر دون ألم في الكتف الأيسر، ثم ادفع للأعلى.":"Descends les haltères à hauteur de poitrine sans douleur à l’épaule gauche, puis pousse.",
+"5–8 كغ لكل جانب":"5–8 kg par côté",
+"خفيف":"léger",
+"ارفع حتى مستوى الكتف لا أعلى. نزول بطيء بلا تأرجح.":"Monte jusqu’à l’épaule, pas plus haut. Descente lente, sans élan.",
+"20–25 كغ":"20–25 kg",
+"خفيف–متوسط":"Léger à moyen",
+"ترايسبس (جانبي+أوسط)":"Triceps (latéral + médial)",
+"المرفقان ثابتان بجانب الجسم. افتح الحبل في الأسفل.":"Coudes fixes le long du corps. Écarte la corde en bas.",
+"10–12 كغ لكل دمبل":"10–12 kg par haltère",
+"المرفق ثابت والجذع لا يتأرجح. نزول بطيء.":"Coude fixe, buste immobile. Descente lente.",
+"المرفقان عاليان. اسحب نحو الجبهة وأدر اليدين للخارج في النهاية.":"Coudes hauts. Tire vers le front et tourne les mains vers l’extérieur à la fin.",
+"Barbell Shrugs (نُقل إلى السبت)":"Barbell Shrugs (déplacé au samedi)",
+"ترابيس علوية":"Haut des trapèzes",
+"16–20 كغ لكل دمبل":"16–20 kg par haltère",
+"راحتا اليدين متقابلتان (الصورة بقبضة عادية، وقبضتك أنت محايدة). الظهر ملتصق بالمسند. توقف إن ظهر ألم في الكتف الأيسر.":"Paumes face à face (la photo montre une prise classique, la tienne est neutre). Dos collé au dossier. Arrête si l’épaule gauche fait mal.",
+"إحماء الكتف أولًا، ثم ضغط الصدر العلوي وأنت في أقوى حالاتك. بعده يتناوب السحب والدفع كي ترتاح عضلة وتعمل أخرى. الذراعان في الأخير لأنهما تساعدان في كل ما سبق.":"On échauffe l’épaule, puis le haut des pectoraux quand tu es le plus fort. Ensuite tirage et poussée alternent : un muscle se repose pendant que l’autre travaille. Les bras à la fin, car ils aident sur tout le reste.",
+"كارديو هادئ":"Cardio tranquille",
+"مشي مائل + سباحة خفيفة + سونا":"Marche en pente + nage légère + sauna",
+"~75 دقيقة":"~75 min",
+"يوم هجين هادئ بلا أثقال. المقياس هو الكلام: إن لم تستطع قول جملة كاملة فأبطئ. غداً تمرين الأرجل، فلا تُرهق نفسك.":"Jour tranquille, sans charges. Le repère, c’est la parole : si tu ne peux pas dire une phrase entière, ralentis. Demain c’est jambes, ne te fatigue pas.",
+"إحماء بالمشي":"Échauffement en marchant",
+"5 دقائق — مشي بطيء بلا ميل":"5 min — marche lente à plat",
+"ابدأ بهدوء.":"Commence doucement.",
+"مشي مائل في النادي":"Marche en pente à la salle",
+"30 دقيقة — 5 إلى 5.5 كم/س، ميل 3–5% (صفر إن شعرت بالركبة)":"30 min — 5 à 5,5 km/h, pente 3–5% (zéro si tu sens le genou)",
+"مشي لا جري.":"Marche, pas de course.",
+"سباحة خفيفة":"Nage légère",
+"15 دقيقة — حرة هادئة وظهر، بلا سباحة صدر":"15 min — crawl tranquille et dos, pas de brasse",
+"هادئة جداً.":"Très tranquille.",
+"سونا":"Sauna",
+"10–15 دقيقة — اشرب الماء قبلها وبعدها":"10–15 min — bois de l’eau avant et après",
+"بعد السباحة.":"Après la nage.",
+"جاكوزي بارد (اختياري)":"Bain froid (facultatif)",
+"1–3 دقائق":"1–3 min",
+"بعد السونا.":"Après le sauna.",
+"بديل المنزل: مشي بلا ميل":"À la maison : marche à plat",
+"30 دقيقة — 5.2 كم/س، بدلاً من النادي كله":"30 min — 5,2 km/h, à la place de toute la partie salle",
+"اختر النادي أو المنزل، لا الاثنين.":"Choisis la salle ou la maison, pas les deux.",
+"كارديو هادئ بين علوي A وسفلي A — بلا مقاومة.":"Cardio tranquille entre Haut A et Bas A, sans charges.",
+"فخذ أمامي أولوية · حماية الركبة":"Priorité cuisses · protection du genou",
+"~58 دقيقة":"~58 min",
+"يوم الفخذ الأمامي. العمق محكوم بالصندوق، ولا تمرين يستمر مع ألم الركبة.":"Jour des cuisses. La boîte limite la profondeur, et on arrête tout exercice qui fait mal au genou.",
+"Collagen 15g + Vit C 500mg (قبل التمرين بساعة)":"Collagen 15g + Vit C 500mg (1 h avant l’entraînement)",
+"شريط 5–10 كغ":"Élastique 5–10 kg",
+"رباعية (VMO) — تأهيلي":"Quadriceps (VMO), rééducation",
+"ثبّت المطاط خلف الركبة. ابدأ بثني خفيف ثم افرد الركبة ببطء واشدد عضلة الفخذ ثانية. إحماء فقط، وبلا أي ألم.":"Fixe l’élastique derrière le genou. Pars légèrement fléchi, tends le genou lentement et contracte la cuisse une seconde. Échauffement seulement, sans aucune douleur.",
+"25–35 كغ (البار ضمن الوزن)":"25–35 kg (barre comprise)",
+"رباعية + أرداف":"Quadriceps + fessiers",
+"انزل ببطء حتى تلمس الصندوق ثم ادفع. ارفع ارتفاع الصندوق إن شعرت بالركبة.":"Descends lentement jusqu’à toucher la boîte, puis pousse. Monte la boîte si tu sens le genou.",
+"50–65 كغ":"50–65 kg",
+"ضع القدمين في أعلى اللوحة. لا تنزل تحت 90° ولا تقفل الركبة في النهاية.":"Pieds en haut du plateau. Ne descends pas sous 90° et ne verrouille pas le genou.",
+"65–75 كغ":"65–75 kg",
+"ادفع بالكعبين واعصر الأرداف ثانيتين في الأعلى. مجموعة واحدة قريبة من الفشل.":"Pousse avec les talons et serre les fessiers 2 secondes en haut. Une seule série, proche de l’échec.",
+"8–12 كغ لكل رجل":"8–12 kg par jambe",
+"3 × 12–15/رجل":"3 × 12–15/jambe",
+"رباعية (عزل أحادي)":"Quadriceps (une jambe)",
+"25–35 كغ":"25–35 kg",
+"محور الآلة على خط الركبة. اثنِ بقوة وارجع ببطء.":"Axe de la machine au niveau du genou. Plie fort, reviens lentement.",
+"30–40 كغ":"30–40 kg",
+"بطة الساق (Gastrocnemius)":"Mollets (Gastrocnemius)",
+"20 كغ لكل يد":"20 kg par main",
+"3 × 2 لفة (30–40 م)":"3 × 2 longueurs (30–40 m)",
+"ترابيس + سواعد (قبضة)":"Trapèzes + avant-bras (prise)",
+"دمبل في كل يد، الصدر مرفوع وخطوات قصيرة. اللفة 30–40 م، وسجّل عدد اللفات في خانة التكرار. خفّف إن ظهر ألم في الكتف الأيسر.":"Un haltère dans chaque main, poitrine haute, petits pas. Une longueur fait 30–40 m : note leur nombre dans la case reps. Allège si l’épaule gauche fait mal.",
+"Hip Abduction بالكابل":"Hip Abduction à la poulie",
+"وزن خفيف–متوسط":"Charge légère à moyenne",
+"2 × 15–20/رجل":"2 × 15–20/jambe",
+"أرداف متوسطة":"Moyen fessier",
+"ابدأ بالآلة فارغة":"Commence à vide",
+"رباعية/أرداف":"Quadriceps/fessiers",
+"ابدأ بالآلة فارغة. الركبة باتجاه أصابع القدم، ولا تنزل تحت 90°. توقف إن استمر الألم.":"Commence à vide. Genou dans l’axe des orteils, pas sous 90°. Arrête si la douleur continue.",
+"ابدأ بوزن خفيف":"Commence léger",
+"الركبة شبه مفرودة بلا قفل. تمدد كامل ثم ادفع وتوقف ثانية.":"Genou presque tendu, sans verrouiller. Étire à fond, puis pousse et tiens une seconde.",
+"بلانك أمامي 3 × 30–60 ثانية (Gainage)":"Planche 3 × 30–60 s (Gainage)",
+"من الركبتين. شدّ البطن ولا تدع أسفل الظهر يهبط.":"Sur les genoux. Serre le ventre et ne laisse pas le bas du dos s’affaisser.",
+"إحماء الركبة أولًا، ثم السكوات وهو الأصعب، ثم الآلات. ثني الأرجل بعد تمارين الفخذ، والسمانة والمشي بالأثقال في الأخير كي لا تتعب القبضة مبكرًا.":"On échauffe le genou, puis le squat, le plus dur, puis les machines. Le leg curl vient après les cuisses. Les mollets et la marche du fermier à la fin, pour garder la prise.",
+"دورات سريعة":"Intervalles rapides",
+"دورات على السير + سباحة خفيفة + سونا":"Intervalles sur tapis + nage légère + sauna",
+"~65 دقيقة":"~65 min",
+"يوم القلب: الدقيقة القوية صعبة (8 من 10) لكن تحت السيطرة. ارفع الميل بدل الجري لحماية الركبة. بعد أسبوعين مريحين أضف دورة واحدة، حتى 8 دورات. توقف فوراً عند ألم في الصدر أو دوخة أو ألم في الركبة.":"Jour du cœur : la minute forte est dure (8 sur 10) mais sous contrôle. Monte la pente au lieu de courir, pour protéger le genou. Après deux semaines faciles, ajoute un intervalle, jusqu’à 8. Arrête tout de suite en cas de douleur dans la poitrine, de vertige ou de douleur au genou.",
+"8 دقائق — ارفع السرعة تدريجياً":"8 min — augmente la vitesse petit à petit",
+"لا تبدأ الدورات بارداً.":"Ne commence pas les intervalles à froid.",
+"6 دورات سريعة":"6 intervalles rapides",
+"6 مرات: دقيقة قوية (مشي سريع بميل) ثم دقيقتان بطيئتان":"6 fois : 1 minute forte (marche rapide en pente) puis 2 minutes lentes",
+"ميل أعلى لا جري.":"Plus de pente, pas de course.",
+"تهدئة":"Retour au calme",
+"حتى يهدأ النفس.":"Jusqu’à ce que le souffle se calme.",
+"سباحة خفيفة (اختياري)":"Nage légère (facultatif)",
+"10–15 دقيقة — هادئة جداً، بلا سباحة صدر":"10–15 min — très tranquille, pas de brasse",
+"غداً علوي B، فلا تُجهد الكتف.":"Demain Haut B : ménage l’épaule.",
+"دورات بين سفلي A وعلوي B — بلا مقاومة. بلا ماء بارد: اليوم التالي للأرجل.":"Intervalles entre Bas A et Haut B, sans charges. Pas d’eau froide : les jambes arrivent bientôt.",
+"ظهر وسط + بايسبس أولوية · صدر وكتف ثانيان":"Priorité épaisseur du dos et biceps · pectoraux et épaules ensuite",
+"~85 دقيقة":"~85 min",
+"المرة الثانية للجزء العلوي. التجديف مدعوم على الصدر ليرتاح أسفل الظهر. راقب الكتف الأيسر.":"Deuxième passage du haut du corps. Le rowing est appuyé sur la poitrine pour reposer le bas du dos. Surveille l’épaule gauche.",
+"Magnesium + Zinc (مساءً)":"Magnesium + Zinc (le soir)",
+"صدر وسط وسفلي":"Milieu et bas des pectoraux",
+"القبضتان بمستوى وسط الصدر. لا تدع المرفقين يرجعان كثيرًا للخلف حمايةً للكتف الأيسر.":"Poignées à hauteur du milieu de la poitrine. Ne laisse pas les coudes partir trop en arrière, pour protéger l’épaule gauche.",
+"تجديف مدعوم على الصدر":"Rowing, appui poitrine",
+"18–22 كغ لكل دمبل أو آلة مكافئة":"18–22 kg par haltère, ou machine équivalente",
+"وزن المساعدة بالكيلو":"Poids d’assistance en kilos",
+"الوزن هنا هو المساعدة: كلما نقص تقدّمت. الحركة هي نفسها في الصورة، لكن الآلة تحمل جزءًا من وزنك.":"Ici la charge est l’assistance : moins il y en a, plus tu progresses. Même mouvement que la photo, mais la machine porte une partie de ton poids.",
+"20–24 كغ لكل دمبل":"20–24 kg par haltère",
+"ثبّت الرجلين جيدًا قبل الاستلقاء. انحدار خفيف 15–30°. توقف إن شعرت بدوخة.":"Cale bien tes jambes avant de t’allonger. Pente légère, 15–30°. Arrête en cas de vertige.",
+"رفرفة خلفية":"Oiseau",
+"6–8 كغ لكل دمبل":"6–8 kg par haltère",
+"الجذع مائل للأمام، ارفع للجانبين بذراعين شبه مستقيمتين.":"Buste penché en avant, ouvre sur les côtés, bras presque tendus.",
+"18–22 كغ":"18–22 kg",
+"دلتا خلفي + كفة مدورة":"Arrière d’épaule + coiffe des rotateurs",
+"راحتا اليدين متقابلتان والمرفق ثابت.":"Paumes face à face, coude fixe.",
+"15–20 كغ":"15–20 kg",
+"ترايسبس (رأس طويل)":"Triceps (longue portion)",
+"المرفقان قريبان من الرأس. تمدد كامل ثم افرد. إن آلمك الكتف الأيسر فاستعمل البديل.":"Coudes près de la tête. Étire à fond puis tends. Si l’épaule gauche fait mal, prends le remplaçant.",
+"4–6 كغ لكل جانب":"4–6 kg par côté",
+"الصدر ملتصق بالمسند. اسحب بالمرفقين واعصر لوحي الكتف.":"Poitrine collée à l’appui. Tire avec les coudes et serre les omoplates.",
+"الصدر على المسند والذراعان شبه مستقيمتين. افتح للخلف ببطء.":"Poitrine sur l’appui, bras presque tendus. Ouvre lentement vers l’arrière.",
+"المرفقان مثنيان قليلًا. لا ترجع بيديك خلف مستوى الصدر. الصورة تشرح الحركة نفسها بالدمبل.":"Coudes légèrement fléchis. Ne passe pas les mains derrière la poitrine. La photo montre le même mouvement aux haltères.",
+"إحماء الكتف، ثم ضغط الصدر والتجديف والعقلة وأنت نشيط. ينتهي الصدر كله قبل الكتف الجانبي والخلفي، والذراعان في الأخير.":"On échauffe l’épaule, puis presse, rowing et tractions tant que tu es frais. Les pectoraux finissent avant les épaules, et les bras viennent à la fin.",
+"أوتار أولوية (RDL) · سمانة · بطن":"Priorité ischios (RDL) · mollets · abdos",
+"~60 دقيقة":"~60 min",
+"يوم الأوتار. RDL بوزن خفيف في البداية — راقب أسفل الظهر من القيادة.":"Jour des ischios. RDL léger au début : surveille le bas du dos après la conduite.",
+"⚕️ TKE بالمطاطة":"TKE à l’élastique",
+"V25 — مجموعتان كإحماء. 🎯 إلزامي — تردد ثانٍ لحماية الركبة. بلا ألم إطلاقاً.":"Deux séries d’échauffement pour protéger le genou, sans aucune douleur.",
+"70–85 كغ":"70–85 kg",
+"أوتار + أرداف + ظهر سفلي":"Ischios + fessiers + bas du dos",
+"الظهر مستقيم والانحناء من الورك. ابدأ أخف إن كان أسفل الظهر مشدودًا من القيادة.":"Dos droit, le mouvement vient des hanches. Commence plus léger si le bas du dos est raide après la conduite.",
+"40–55 كغ":"40–55 kg",
+"20–30 كغ":"20–30 kg",
+"بطة الساق (Soleus)":"Mollets (Soleus)",
+"وزن الجسم":"Poids du corps",
+"بطن (سفلي)":"Abdos (bas)",
+"أسفل الظهر ملتصق بالمقعد. أنزل الرجلين ببطء.":"Bas du dos collé au banc. Descends les jambes lentement.",
+"2 × 12/جانب":"2 × 12/côté",
+"بطن (ثبات دوراني)":"Abdos (anti-rotation)",
+"قف جانبيًا للكابل وادفع للأمام وقاوم الدوران. توقف ثانية.":"De profil à la poulie, pousse devant toi et résiste à la rotation. Tiens une seconde.",
+"8–12 كغ":"8–12 kg",
+"25–35 كغ (دمبل)":"25–35 kg (haltère)",
+"الدمبل ملتصق بالصدر والظهر مستقيم. انزل فقط إلى العمق الذي لا يؤلم الركبة.":"Haltère contre la poitrine, dos droit. Descends seulement jusqu’où le genou ne fait pas mal.",
+"60–80 كغ":"60–80 kg",
+"القدمان في وسط اللوحة. لا تنزل تحت 90° ولا تقفل الركبة.":"Pieds au milieu du plateau. Pas sous 90°, et ne verrouille pas le genou.",
+"ارفع الكتفين مباشرة نحو الأذنين وتوقف ثانية. بلا تدوير.":"Monte les épaules droit vers les oreilles et tiens une seconde. Sans rotation.",
+"مقربات الفخذ":"Adducteurs",
+"الآلة نفسها، بوضع الضغط للداخل. ضمّ ببطء، ولا تفتح أكثر مما يريحك.":"Même machine, réglée pour serrer vers l’intérieur. Serre lentement, sans ouvrir plus que ce qui est confortable.",
+"ابدأ بوزن خفيف (دمبل على كل فخذ)":"Commence léger (un haltère sur chaque cuisse)",
+"أصابع القدمين على درجة والدمبل على الفخذ قرب الركبة. الصورة برجل واحدة، وأنت اعمل بالرجلين معًا.":"Pointes de pieds sur une marche, haltère sur la cuisse près du genou. La photo montre une jambe, toi fais les deux ensemble.",
+"اضبط الآلة على وضع الدفع للخارج. افتح ببطء وتحكم في الرجوع.":"Règle la machine pour pousser vers l’extérieur. Ouvre lentement et contrôle le retour.",
+"الديدليفت أولًا لأنه الأثقل. بعده ضغط الأرجل ليرتاح أسفل الظهر قبل سكوات الدمبل. ثم العزل، والكتفان، والبطن في الأخير.":"Le soulevé de terre d’abord, car c’est le plus lourd. Ensuite la presse, pour reposer le bas du dos avant le goblet squat. Puis l’isolation, les trapèzes, et les abdos à la fin.",
+"راحة من الأثقال + حصة حركة":"Repos des charges + séance de mobilité",
+"حركة ~24 دقيقة":"Mobilité ~24 min",
+"راحة من الأثقال. افتح تبويب الحركة وأدِّ «حصة الأحد» (~24 دقيقة، بلا حمل) بمدى بلا ألم.":"Repos des charges. Ouvre l’onglet Mobilité et fais la « séance du dimanche » (~24 min, sans charge), sans douleur.",
+"nنم 7–9 ساعات. اشرب 3 لتر ماء + تعويض السونا.":"nDors 7–9 h. Bois 3 litres d’eau, et plus si tu fais du sauna.",
+"n⚠️ راقب الركبة والكتف — إن ازداد الألم، خذ يوماً إضافياً قبل التمرين القادم.":"n⚠️ Surveille le genou et l’épaule : si la douleur augmente, prends un jour de plus avant la prochaine séance.",
+"😴 راحة كاملة":"😴 Repos complet",
+"استشفاء":"Récupération",
+"يوم الراحة الوحيد الإلزامي. نوم جيد = نمو عضلي + شفاء الوتر والكتف.":"Le seul jour de repos obligatoire. Bien dormir, c’est du muscle en plus et un tendon et une épaule qui récupèrent.",
+"راحة من الأثقال إلزامية؛ لا تمارين يوم الأحد.":"Repos des charges obligatoire : pas de musculation le dimanche.",
+"الكابل بمستوى المرفق وبأخف وزن.":"Poulie à hauteur du coude, charge la plus légère.",
+"مقعد مائل 30° داخل جهاز Smith. البار ينزل إلى أعلى الصدر.":"Banc à 30° dans la Smith. La barre descend vers le haut de la poitrine.",
+"على البكرة المزدوجة من الأعلى. العدد نفسه لكل ذراع.":"À la poulie haute. Même nombre de chaque bras.",
+"الجهاز الأصفر Pure Strength. الصدر ملتصق بالمسند.":"Machine jaune Pure Strength. Poitrine collée à l’appui.",
+"القبضتان بمستوى وسط الصدر. لا تُرجع المرفقين كثيرًا للخلف.":"Poignées au milieu de la poitrine. Ne ramène pas trop les coudes en arrière.",
+"توقف فورًا إن ظهر ألم في الكتف الأيسر.":"Arrête tout de suite si l’épaule gauche fait mal.",
+"ابدأ بوزن خفيف لكل دمبل":"Commence léger à chaque haltère",
+"ارفع حتى مستوى الكتف لا أعلى (الصورة أعلى قليلًا من المطلوب).":"Monte jusqu’à l’épaule, pas plus haut (la photo va un peu trop haut).",
+"الصدر على المقعد المائل. افتح للجانبين ببطء.":"Poitrine sur le banc incliné. Ouvre lentement sur les côtés.",
+"المرفقان ثابتان على المسند.":"Coudes fixes sur l’appui.",
+"المرفقان ثابتان على المسند. نزول بطيء.":"Coudes fixes sur l’appui. Descente lente.",
+"المس المقعد ثم انهض. المقعد يحدد العمق ويحمي الركبة.":"Touche le banc puis remonte. Le banc fixe la profondeur et protège le genou.",
+"القدمان متقدمتان قليلًا أمام البار. لا تنزل تحت 90°.":"Pieds un peu devant la barre. Pas sous 90°.",
+"الظهر ملتصق بالمسند. لا تنزل تحت 90°.":"Dos collé au dossier. Pas sous 90°.",
+"الظهر على الأرض. اعصر الأرداف ثانيتين.":"Dos au sol. Serre les fessiers 2 secondes.",
+"جهاز Etenon. الحوض ملتصق بالمقعد.":"Machine Etenon. Bassin collé au banc.",
+"أصابع القدمين على درجة والركبة شبه مفرودة.":"Pointes de pieds sur une marche, genou presque tendu.",
+"إن لم توجد مساحة للمشي: ارفع الكتفين وتوقف 3 ثوانٍ.":"S’il n’y a pas de place pour marcher : monte les épaules et tiens 3 secondes.",
+"البار ينزل إلى وسط الصدر. ويمكنك استعمال آلة Bench Press الأفقية بالمبدأ نفسه.":"La barre descend au milieu de la poitrine. Tu peux aussi prendre la machine Bench Press horizontale, même principe.",
+"الصدر على المسند. اسحب القبضتين نحوك.":"Poitrine sur l’appui. Tire les poignées vers toi.",
+"هنا الوزن عادي: زيادته تعني تقدمًا.":"Ici la charge est normale : l’augmenter, c’est progresser.",
+"ابدأ بوزن خفيف لكل جهة":"Commence léger de chaque côté",
+"اضبط البكرتين في الأعلى واجمع اليدين أمام أسفل الصدر.":"Poulies en haut, rapproche les mains devant le bas de la poitrine.",
+"لا ترجع بيديك خلف مستوى الصدر. يركّز أقل على الصدر العلوي من المائل.":"Ne passe pas les mains derrière la poitrine. Travaille moins le haut des pectoraux que la version inclinée.",
+"الجذع مائل للأمام والظهر مستقيم.":"Buste penché en avant, dos droit.",
+"المرفقان ثابتان بجانب الجسم.":"Coudes fixes le long du corps.",
+"المرفقان ثابتان على المسند. أريح للكتف من الوضع فوق الرأس.":"Coudes fixes sur l’appui. Plus doux pour l’épaule qu’au-dessus de la tête.",
+"الدمبل قريب من الساق، وثني خفيف في الركبة.":"Haltères près des jambes, genou légèrement fléchi.",
+"البار فوق الفخذين قرب الركبة مع وسادة. أصابع القدمين على درجة.":"Barre sur les cuisses près du genou, avec un coussin. Pointes de pieds sur une marche.",
+"بلا وزن أو بالكابل عند الكاحل":"Sans charge, ou à la poulie à la cheville",
+"تمسّك بشيء ثابت ولا تُمِل الجذع. العدد نفسه لكل رجل.":"Tiens-toi à un point fixe et ne penche pas le buste. Même nombre de chaque jambe.",
+"الكابل عند الكاحل. العدد نفسه لكل رجل.":"Poulie à la cheville. Même nombre de chaque jambe.",
+"ارفع مباشرة نحو الأذنين وتوقف ثانية.":"Monte droit vers les oreilles et tiens une seconde.",
+"ارفع الحوض قليلًا عن الأرض ببطء.":"Décolle un peu le bassin du sol, lentement.",
+"الجسم خط مستقيم. اثبت، وسجّل عدد الثواني في خانة التكرار.":"Corps bien aligné. Tiens, et note les secondes dans la case reps.",
+"2 × 20–40 ثانية/جانب":"2 × 20–40 s/côté",
+"هذا الأسبوع":"Cette semaine",
+"الأسبوع الماضي":"Semaine dernière",
+"منذ":"Il y a",
+"أسابيع":"semaines",
+"— انخفاض أداء أسبوعين متتاليين":": baisse de performance deux semaines de suite",
+"🧠 التقييم النفسي منخفض جداً (":"🧠 Score mental très bas (",
+"طاقة أو نوم أو دافعية منهكة":"Énergie, sommeil ou motivation épuisés",
+"⚠️ مؤشرات نفسية متوسطة (":"⚠️ Score mental moyen (",
+"/30) — راقب الأسبوع القادم":"/30) : surveille la semaine prochaine",
+"📦 Volume Load ينخفض في":"📦 Volume Load en baisse sur",
+"تمارين — قد يسبق انخفاض 1RM":"exercices : cela peut précéder une baisse du 1RM",
+"ث":"s",
+"د":"min",
+"إطالة عضلة الورك الأمامية":"Étirement des fléchisseurs de hanche",
+"30 ثانية/جانب":"30 s/côté",
+"يعالج قصر الورك من الجلوس الطويل في القيادة — أهم حركة لك":"Compense la hanche raccourcie par la conduite : ton mouvement le plus important",
+"آمن — اركع على وسادة تحت الركبة":"Sans risque : à genoux sur un coussin",
+"إطالة الورك 90/90":"Étirement de hanche 90/90",
+"يفتح الورك في الاتجاهين — دوران داخلي وخارجي":"Ouvre la hanche dans les deux sens, rotation interne et externe",
+"آمن — جلوس أرضي":"Sans risque : assis au sol",
+"القط والبقرة":"Chat-vache",
+"10 تكرارات":"10 reps",
+"يعيد مرونة العمود الفقري كاملاً بعد ساعات الجلوس":"Redonne de la souplesse à toute la colonne après des heures assis",
+"آمن — على الأربع، ضع وسادة تحت الركبتين":"Sans risque : à quatre pattes, coussin sous les genoux",
+"فرد الظهر العلوي":"Extension du haut du dos",
+"يفرد تقوّس الظهر العلوي من وضع القيادة":"Redresse le haut du dos arrondi par la conduite",
+"آمن — جلوس أو وقوف":"Sans risque : assis ou debout",
+"15 تكرار":"15 reps",
+"يوقظ الأرداف المنطفئة من الجلوس عليها — تحمي ظهرك وركبتك":"Réveille les fessiers endormis par la position assise : ils protègent ton dos et ton genou",
+"آمن — استلقاء على الظهر":"Sans risque : allongé sur le dos",
+"التعليق على العقلة":"Suspension à la barre",
+"موقوف مؤقتاً":"Suspendu pour l’instant",
+"تعليق حر من العقلة بالذراعين — أُوقف مؤقتاً.":"Suspension libre à la barre à deux bras, arrêtée pour l’instant.",
+"الكتف الأيسر: وضعه قريب من نهاية الهبوط في العقلة الذي يؤلمك، ولا مصدر لدي يثبت أمانه لك الآن. أعده بعد تقييم الكتف.":"Épaule gauche : la position ressemble au bas de la traction qui te fait mal, et je n’ai pas de source qui prouve que c’est sûr pour toi maintenant. À reprendre après une évaluation de l’épaule.",
+"وقوف وحائط":"Debout, au mur",
+"على الأربع وعلى الجنب":"À quatre pattes et sur le côté",
+"جلوس أرضي":"Assis au sol",
+"استلقاء على الظهر":"Allongé sur le dos",
+"ختام (جلوس)":"Fin (assis)",
+"5 لكل جانب":"5 par côté",
+"حركة الرقبة (ميل ودوران)":"Mobilité du cou (inclinaison et rotation)",
+"5 مرات لكل جانب لكل من الميل والدوران":"5 fois par côté pour l’inclinaison et la rotation",
+"تحريك الرقبة بلطف في مداها المريح، ميلاً ثم دوراناً.":"Bouge le cou doucement dans une amplitude confortable, en inclinaison puis en rotation.",
+"اجلس أو قف بظهر مستقيم. أمِل الأذن نحو الكتف ببطء ثم عُد، ثم أدِر الرأس لتنظر فوق الكتف ثم عُد. لا تسحب رأسك بيدك.":"Assis ou debout, dos droit. Penche lentement l’oreille vers l’épaule et reviens, puis tourne la tête pour regarder par-dessus l’épaule et reviens. Ne tire pas la tête avec la main.",
+"الكتف الأيسر: لا ترفع الكتف ولا تضغط به. توقف عند أي وخز أو تنميل يمتد إلى الذراع. الركبة: لا علاقة لها.":"Épaule gauche : ne la hausse pas et n’appuie pas dessus. Arrête en cas de pincement ou de fourmillement dans le bras. Genou : pas concerné.",
+"انزلاق الذراعين على الحائط":"Glissement des bras au mur",
+"2 × 10 — بمدى بلا ألم للكتف الأيسر":"2 × 10, sans douleur à l’épaule gauche",
+"رفع الذراعين فوق الرأس بلا حمل، مع إبقاء الظهر والأضلاع قرب الحائط.":"Lever les bras au-dessus de la tête sans charge, dos et côtes près du mur.",
+"قف بظهرك قرب الحائط وأسند الساعدين أو الكفين عليه. ارفع الذراعين ببطء بقدر ما يبقى بلا ألم ودون تقوّس أسفل الظهر، ثم أنزلهما ببطء بالانضباط نفسه.":"Dos près du mur, avant-bras ou paumes contre le mur. Monte les bras lentement tant qu’il n’y a pas de douleur, sans cambrer, puis redescends lentement.",
+"الكتف الأيسر (الأهم): أوقف الرفع قبل نقطة الألم، وانتبه للنزول أيضاً. إن تكرر الألم أو الوخز فاحذف الحركة من حصتك. الركبة: لا علاقة لها.":"Épaule gauche (le plus important) : arrête la montée avant la douleur, et attention à la descente aussi. Si la douleur revient, retire ce mouvement. Genou : pas concerné.",
+"2 × 30 ث/جانب":"2 × 30 s/côté",
+"إطالة الربلة على الحائط (ركبة مستقيمة)":"Étirement du mollet au mur (genou tendu)",
+"شدّ عضلة الربلة مع إبقاء ركبة الساق الخلفية مفرودة.":"Étire le mollet, genou de la jambe arrière tendu.",
+"ضع كفيك على الحائط بمستوى الصدر. الساق المراد إطالتها خلفاً، الكعب على الأرض والركبة مفرودة، والساق الأمامية مثنية قليلاً. أمِل الحوض نحو الحائط حتى تشعر بشدّ في الربلة.":"Paumes au mur à hauteur de poitrine. Jambe à étirer derrière, talon au sol et genou tendu, jambe avant un peu fléchie. Avance le bassin vers le mur jusqu’à sentir le mollet s’étirer.",
+"الركبة: الخلفية مفرودة (لا ثني تحت حمل) والشدّ في الربلة لا خلف الركبة. الكتف: الذراعان على مستوى الصدر لا فوقه.":"Genou : celui de derrière reste tendu, et l’étirement se sent dans le mollet, pas derrière le genou. Épaule : bras à hauteur de poitrine, pas plus haut.",
+"8 / جانب":"8 / côté",
+"الكتاب المفتوح (دوران الظهر العلوي)":"Livre ouvert (rotation du haut du dos)",
+"8 تكرارات/جانب":"8 reps/côté",
+"تدوير الصدر والظهر العلوي مع بقاء الحوض ثابتاً.":"Rotation de la poitrine et du haut du dos, bassin immobile.",
+"استلقِ على جنبك والركبتان مثنيتان ومتراصتان والذراعان ممدودتان أمامك. افتح الذراع العليا للخلف مع تدوير الصدر وتتبّع يدك بنظرك، ثم عُد. أنهِ 8 مرات ثم بدّل الجنب.":"Allongé sur le côté, genoux fléchis l’un sur l’autre, bras tendus devant. Ouvre le bras du dessus vers l’arrière en tournant la poitrine, suis ta main du regard, puis reviens. Fais 8 reps puis change de côté.",
+"الكتف الأيسر: لا تُجبر الذراع على النزول إلى الأرض؛ قصّر المدى أو أبقِ المرفق مثنياً إن ظهر ألم. الركبة: ثني خفيف بلا حمل.":"Épaule gauche : ne force pas le bras vers le sol ; réduis l’amplitude ou garde le coude fléchi si ça fait mal. Genou : légère flexion sans charge.",
+"30 ث/جانب":"30 s/côté",
+"2 × 30 ث":"2 × 30 s",
+"الفراشة (إطالة الفخذ الداخلية)":"Papillon (intérieur des cuisses)",
+"جلوس بباطني القدمين متلامستين لشدّ الفخذين من الداخل.":"Assis, plantes de pieds collées, pour étirer l’intérieur des cuisses.",
+"اجلس بظهر مستقيم وضمّ باطني القدمين وأبقهما بعيدتين عن الجسم بقدر ما يريحك. دع الركبتين تتدليان للجانبين دون دفعهما بيديك.":"Dos droit, plantes de pieds collées et éloignées du corps autant que c’est confortable. Laisse tomber les genoux sur les côtés sans pousser avec les mains.",
+"الركبة: ثني الركبة هنا أكبر من باقي البنود، فأبعد القدمين وأوقف الحركة عند أي ألم أمام الركبة. هذا من البنود التي لا مصدر لدي يثبت أمانها لوترك. الكتف: ضع اليدين على القدمين أو على الأرض أمامك دون دفع أو رفع.":"Genou : il est plus fléchi ici, donc éloigne les pieds et arrête à la moindre douleur devant le genou. Je n’ai pas de source qui prouve que c’est sûr pour ton tendon. Épaule : mains sur les pieds ou au sol devant toi, sans pousser.",
+"إطالة الفخذ الخلفية مستلقياً بحبل":"Étirement des ischios allongé, avec une sangle",
+"شدّ عضلات الفخذ الخلفية بساق مرفوعة ومفرودة.":"Étire l’arrière de la cuisse, jambe levée et tendue.",
+"استلقِ على ظهرك وضع حبلاً أو منشفة تحت قدم واحدة، وارفع الساق مفرودة حتى تشعر بشدّ خلف الفخذ لا خلف الركبة. الساق الأخرى ممدودة أو مثنية والقدم على الأرض.":"Sur le dos, passe une sangle ou une serviette sous un pied et lève la jambe tendue jusqu’à sentir l’arrière de la cuisse, pas l’arrière du genou. L’autre jambe tendue, ou fléchie pied au sol.",
+"الركبة: مفرودة بلا قفل قسري ولا شدّ خلف الركبة. الكتف: إن ضايقك رفع الذراعين فقصّر الحبل أو أنزل الساق قليلاً.":"Genou : tendu sans verrouiller, sans tension derrière. Épaule : si lever les bras gêne, raccourcis la sangle ou baisse un peu la jambe.",
+"إطالة الأرداف على شكل 4":"Étirement des fessiers en 4",
+"شدّ عضلات الأرداف العميقة بوضع الكاحل فوق الركبة المقابلة.":"Étire les fessiers profonds, cheville posée sur le genou opposé.",
+"استلقِ على ظهرك والركبتان مثنيتان. ضع كاحل ساق فوق ركبة الأخرى، ثم اسحب الفخذ السفلية برفق نحو صدرك حتى تشعر بشدّ في الأرداف.":"Sur le dos, genoux fléchis. Pose la cheville sur l’autre genou, puis tire doucement la cuisse du dessous vers toi jusqu’à sentir les fessiers.",
+"الركبة: يكون الشدّ في الأرداف لا في الركبة، ولا تضغط بيدك على الركبة المعقودة. توقف عند أي ألم أمام الركبة. الكتف: اليدان تمسكان الفخذ بلا رفع فوق الرأس.":"Genou : l’étirement se sent dans les fessiers, pas dans le genou, et n’appuie pas dessus avec la main. Arrête à la moindre douleur devant le genou. Épaule : les mains tiennent la cuisse, rien au-dessus de la tête.",
+"10 / اتجاه":"10 / sens",
+"دوائر الكاحل":"Cercles de cheville",
+"10 دوائر لكل اتجاه، لكل قدم":"10 cercles dans chaque sens, par pied",
+"تحريك الكاحل في دائرة كاملة بلا حمل.":"Fais tourner la cheville en cercle complet, sans charge.",
+"اجلس وارفع قدماً قليلاً عن الأرض، وارسم بإبهامها دائرة كبيرة ببطء 10 مرات في اتجاه ثم 10 في الاتجاه المعاكس، ثم بدّل القدم.":"Assis, lève un peu un pied et dessine lentement un grand cercle avec le gros orteil, 10 fois dans un sens puis 10 dans l’autre, puis change de pied.",
+"الركبة: الساق مرتخية بلا حمل ولا لَيّ. الكتف: لا علاقة له.":"Genou : jambe relâchée, sans charge ni torsion. Épaule : pas concernée.",
+"20 ث/اتجاه":"20 s/sens",
+"إطالة الرسغ والساعد":"Étirement du poignet et de l’avant-bras",
+"20 ث لكل اتجاه، لكل ذراع":"20 s dans chaque sens, par bras",
+"شدّ عضلات الساعد التي تثني الرسغ وتبسطه، بسحب الأصابع برفق.":"Étire les muscles qui plient et tendent le poignet, en tirant doucement sur les doigts.",
+"مدّ ذراعاً أمامك بمستوى الصدر والكف للأعلى ثم للأسفل، واسحب الأصابع برفق باليد الأخرى 20 ثانية لكل اتجاه، ثم بدّل الذراع.":"Bras tendu devant à hauteur de poitrine, paume vers le haut puis vers le bas. Tire doucement les doigts avec l’autre main 20 secondes dans chaque sens, puis change de bras.",
+"الكتف الأيسر: ابقِ الذراع أمامك على مستوى الصدر لا أعلى، ولا تشدّ بقوة. الركبة: تُؤدى جالساً.":"Épaule gauche : garde le bras devant, à hauteur de poitrine, sans tirer fort. Genou : se fait assis.",
+"Morton وآخرون 2018 · {{BJSM 52(6):376}}":"Morton et al. 2018 · {{BJSM 52(6):376}}",
+"البروتين: نقطة الانكسار 1.62 غ/كغ/يوم، ولا مكسب إضافياً في الكتلة غير الدهنية فوقها (49 دراسة).":"Protéines : le plafond est à 1,62 g/kg/jour, sans gain de masse maigre au-delà (49 études).",
+"ملخص الورقة":"Résumé de l’article",
+"تحليل الجرعة–الاستجابة · {{Sports Med 2026;56(2):481–505}}":"Analyse dose–réponse · {{Sports Med 2026;56(2):481–505}}",
+"الحجم يزيد النمو بعوائد متناقصة (67 دراسة، {{2,058}} مشاركاً).":"Le volume augmente la croissance, avec un rendement décroissant (67 études, {{2,058}} participants).",
+"سجل المقال":"Fiche de l’article",
+"تحليل القرب من الفشل · {{Sports Med 2024;54(9):2209–2231}}":"Analyse de la proximité de l’échec · {{Sports Med 2024;54(9):2209–2231}}",
+"التضخم يتحسن حين تنتهي المجموعات أقرب للفشل. يقرّ المؤلفون بأن دقة تقدير RIR غير معروفة.":"L’hypertrophie est meilleure quand les séries finissent plus près de l’échec. Les auteurs reconnaissent que la précision du RIR estimé n’est pas connue.",
+"Breda وآخرون 2021 · {{BJSM 55(9):501–509}}":"Breda et al. 2021 · {{BJSM 55(9):501–509}}",
+"الحمل التدريجي للوتر تفوّق على التمرين اللامركزي عند 24 أسبوعاً: فرق {{VISA-P}} المعدّل 9 (فاصل {{1–16}})، 76 مريضاً.":"La charge progressive du tendon a fait mieux que l’excentrique à 24 semaines : écart {{VISA-P}} ajusté de 9 (intervalle {{1–16}}), 76 patients.",
+"Kongsgaard وآخرون 2009 · {{Scand J Med Sci Sports 19(6):790–802}}":"Kongsgaard et al. 2009 · {{Scand J Med Sci Sports 19(6):790–802}}",
+"حافظ {{HSR}} والتمرين اللامركزي على مكاسب الألم والوظيفة بعد نصف سنة، وتراجع الكورتيزون. زاد دوران الكولاجين مع {{HSR}} (39 رجلاً).":"{{HSR}} et excentrique ont gardé leurs gains sur la douleur et la fonction après six mois, la cortisone a reculé. Le renouvellement du collagène a augmenté avec {{HSR}} (39 hommes).",
+"Plotkin وآخرون 2023 · {{Front Physiol 14}}":"Plotkin et al. 2023 · {{Front Physiol 14}}",
+"تفعيل {{EMG}} أعلى لا يعني نمواً أكبر: {{Hip Thrust}} مقابل القرفصاء (34 مبتدئاً، 9 أسابيع).":"Une activation {{EMG}} plus haute ne veut pas dire plus de croissance : {{Hip Thrust}} contre squat (34 débutants, 9 semaines).",
+"نص الورقة":"Texte de l’article",
+"Robbins وآخرون 2010 · {{JSCR 24(7):1782–1789}}":"Robbins et al. 2010 · {{JSCR 24(7):1782–1789}}",
+"السوبرست المتضاد: نفس حجم الحمل في نحو نصف الزمن، في جلسة واحدة (18 مدرباً). لم يُقَس التضخم.":"Superset antagoniste : même volume de charge en environ la moitié du temps, sur une séance (18 entraînés). L’hypertrophie n’a pas été mesurée.",
+"Maeo وآخرون 2021 · {{MSSE 53(4):825–837}}":"Maeo et al. 2021 · {{MSSE 53(4):825–837}}",
+"ثني الركبة جالساً ضخّم الأوتار أكثر من المنبطح ({{+14.1%}} مقابل {{+9.3%}}؛ 20 مبتدئاً). القياس بالرنين لا {{EMG}}.":"Le leg curl assis a fait plus grossir les ischios que l’allongé ({{+14.1%}} contre {{+9.3%}} ; 20 débutants). Mesure par IRM, pas {{EMG}}.",
+"ملخص ثانوي":"Résumé secondaire",
+"{{Rodríguez-Ridao}} وآخرون 2020 · {{IJERPH 17(19):7339}}":"{{Rodríguez-Ridao}} et al. 2020 · {{IJERPH 17(19):7339}}",
+"أعلى تفعيل {{EMG}} للصدر العلوي عند 30°، وفوق 45° ترتفع الدلتا الأمامية. تفعيل لا نمو.":"Activation {{EMG}} la plus haute du haut des pectoraux à 30° ; au-dessus de 45° c’est l’avant d’épaule qui monte. Activation, pas croissance.",
+"Andersen وآخرون 2014 · {{JSCR 28(4):1135–1142}}":"Andersen et al. 2014 · {{JSCR 28(4):1135–1142}}",
+"تفعيل الظهر العريض متشابه عند ثلاث قبضات في سحب الصدر (15 مدرباً). الدراسة لا تخص العقلة.":"Activation du grand dorsal semblable avec trois prises au tirage poitrine (15 entraînés). L’étude ne porte pas sur les tractions.",
+"Kassiano وآخرون 2023 · {{JSCR 37(5):1135–1144}}":"Kassiano et al. 2023 · {{JSCR 37(5):1135–1144}}",
+"التدريب عند طول عضلي أكبر يبدو أمثل لبعض العضلات (الرباعية والبايسبس والترايسبس) في 11 دراسة.":"S’entraîner en position plus étirée semble meilleur pour certains muscles (quadriceps, biceps, triceps) dans 11 études.",
+"ملخص المراجعة":"Résumé de la revue",
+"Fyfe وآخرون 2019 · {{J Appl Physiol}}":"Fyfe et al. 2019 · {{J Appl Physiol}}",
+"من العنوان فقط: الغمر البارد يُضعف الإشارات الابتنائية وتضخم الألياف دون القوة. لم يُتحقق من شروط التوقيت والحرارة والمدة.":"D’après le titre seulement : le bain froid réduit les signaux anaboliques et la croissance des fibres, pas la force. Délai, température et durée non vérifiés.",
+"سجل بالعنوان فقط":"Fiche, titre seulement",
+"Schoenfeld وآخرون 2021 · {{Sports 9(2):32}}":"Schoenfeld et al. 2021 · {{Sports 9(2):32}}",
+"نمو متماثل عبر أحمال تبدأ من نحو 30% من {{1RM}}. أما أثر الحمل على التحمل العضلي فيصفه المصدر بأنه غير حاسم. فملاحظة «تحمل عضلي» في المجموعة الأخيرة (20 تكراراً) مدعومة للتضخم لا للتحمل.":"Croissance comparable avec des charges dès environ 30% du {{1RM}}. L’effet sur l’endurance musculaire est jugé non concluant par la source. Une dernière série de 20 reps se justifie donc pour la croissance, pas pour l’endurance.",
+"صفحة المجلة":"Page de la revue",
+"Cools وآخرون 2007 · {{AJSM 35(10):1744–1751}}":"Cools et al. 2007 · {{AJSM 35(10):1744–1751}}",
+"عبر مراجعة ثانوية: التمارين المنسوبة هي {{side-lying forward flexion}}، {{external rotation}}، {{prone horizontal abduction}}، {{prone extension}}. ولا يرد {{Face Pull}} في تلك القائمة، فلا يُنسب إلى هذه الورقة.":"Via une revue secondaire : les exercices cités sont {{side-lying forward flexion}}, {{external rotation}}, {{prone horizontal abduction}}, {{prone extension}}. {{Face Pull}} n’est pas dans cette liste, donc on ne l’attribue pas à cet article.",
+"مراجعة ثانوية":"Revue secondaire",
+"Schoenfeld وآخرون 2016 · {{Sports Med 46(11):1689–1697}}":"Schoenfeld et al. 2016 · {{Sports Med 46(11):1689–1697}}",
+"مرتان أسبوعياً أفضل من مرة عند تساوي الحجم (10 دراسات؛ 0.49 مقابل 0.30).":"Deux fois par semaine fait mieux qu’une à volume égal (10 études ; 0,49 contre 0,30).",
+"مراجعة 2018 للتردد · عبر {{Henselmans}}":"Revue 2018 sur la fréquence · via {{Henselmans}}",
+"الأثر ≈ 0.07 عند تساوي الحجم، وتحليل 2026 يراه متوافقاً مع أثر ضئيل في التضخم. الحجم هو المحرك والتردد أداة توزيع. الاعتراض على «تساوي الحجم» رأي على مدوّنة.":"Effet ≈ 0,07 à volume égal, et l’analyse 2026 le juge compatible avec un effet minime. Le volume est le moteur, la fréquence sert à le répartir. L’objection sur le volume égal est un avis de blog.",
+"مدوّنة":"Blog",
+"رسم توضيحي للتمرين":"Dessin de l’exercice",
+"البداية":"Départ",
+"النهاية":"Arrivée",
+"وضعية البداية":"Position de départ",
+"وضعية النهاية":"Position d’arrivée",
+"الآلة":"La machine",
+"الآلة · الصورة من Etenon":"La machine · photo Etenon",
+"الآلة في ناديك":"La machine de ta salle",
+"خبز أبيض (خبز الدار)":"Pain blanc (khobz dar)",
+"ربع خبزة":"un quart de pain",
+"نص خبزة":"un demi-pain",
+"خبز وفطور":"Pain et petit déj",
+"كوميرا":"Baguette (komira)",
+"نص كوميرا":"demi-baguette",
+"كوميرا كاملة":"baguette entière",
+"خبز كامل (قمح كامل)":"Pain complet",
+"طرف":"morceau",
+"حرشة":"Harcha",
+"حبة":"pièce",
+"مسمن / ملوي":"Msemen / meloui",
+"بغرير (بلا زبدة وعسل)":"Baghrir (sans beurre ni miel)",
+"بطبوط":"Batbout",
+"شوفان (خام)":"Flocons d’avoine (crus)",
+"كاس صغير":"petit verre",
+"معلقة كبيرة":"cuillère à soupe",
+"أتاي بالسكر":"Thé sucré",
+"كاس":"verre",
+"مشروبات":"Boissons",
+"قهوة كحلة بلا سكر":"Café noir sans sucre",
+"قهوة نص نص بلا سكر":"Café crème (noss noss) sans sucre",
+"سكر":"Sucre",
+"معلقة صغيرة":"cuillère à café",
+"قالب":"morceau de sucre",
+"عصير ليمون (برتقال) طبيعي":"Jus d’orange naturel",
+"مشروب غازي":"Soda",
+"كانيط":"canette",
+"عصير بنان بالحليب":"Jus de banane au lait",
+"حليب كامل":"Lait entier",
+"حليب وأجبان":"Lait et fromages",
+"حليب نص دسم":"Lait demi-écrémé",
+"رايب / ياغورت محلّى":"Raïbi / yaourt sucré",
+"علبة":"pot",
+"ياغورت طبيعي بلا سكر":"Yaourt nature sans sucre",
+"لبن":"Lben",
+"جبن مثلثات":"Fromage en portions",
+"مثلث":"portion",
+"جبن أحمر (Edam/Gouda)":"Fromage rouge (Edam/Gouda)",
+"جبن بلدي (جبن طري)":"Fromage frais (jben)",
+"بيض":"Œufs",
+"بيضة":"œuf",
+"بروتين":"Protéines",
+"صدر دجاج مطبوخ بلا جلد":"Blanc de poulet cuit sans peau",
+"دجاج بالجلد مطبوخ (فخذ)":"Poulet cuit avec peau (cuisse)",
+"فخذ":"cuisse",
+"كفتة بقري مطبوخة":"Kefta de bœuf cuite",
+"بروشيت (5 حبات)":"brochettes (5 pièces)",
+"لحم بقري هبرة مطبوخ":"Bœuf maigre cuit",
+"لحم غنمي مطبوخ":"Agneau cuit",
+"كبدة مطبوخة":"Foie cuit",
+"سردين معلب بالزيت (مصفى)":"Sardines en boîte à l’huile (égouttées)",
+"تونة معلبة بالزيت (مصفاة)":"Thon en boîte à l’huile (égoutté)",
+"علبة صغيرة":"petite boîte",
+"تونة بالماء (مصفاة)":"Thon au naturel (égoutté)",
+"حوت أبيض مشوي (ميرلان)":"Poisson blanc grillé (merlan)",
+"حوتة":"poisson",
+"سردين طري مشوي":"Sardines fraîches grillées",
+"Whey بروتين":"Whey protéine",
+"غرفة (scoop)":"dose (scoop)",
+"روز مطبوخ":"Riz cuit",
+"صحن":"assiette",
+"نشويات":"Féculents",
+"سميدة كسكس مطبوخة (بوحدها)":"Semoule de couscous cuite (seule)",
+"مقرونة مطبوخة":"Pâtes cuites",
+"بطاطا مسلوقة":"Pommes de terre à l’eau",
+"بطاطا مقلية":"Frites",
+"صحن صغير":"petite assiette",
+"عدس مسلوق":"Lentilles cuites",
+"حمص مسلوق":"Pois chiches cuits",
+"حريرة":"Harira",
+"زلافة":"bol",
+"أطباق مغربية":"Plats marocains",
+"بيصارة بزيت الزيتون":"Bissara à l’huile d’olive",
+"عدس بالمرقة":"Lentilles en sauce",
+"لوبيا بالمرقة":"Haricots blancs en sauce",
+"كسكس بالخضرة واللحم":"Couscous légumes et viande",
+"طاجين دجاج بالخضرة":"Tajine poulet et légumes",
+"طاجين لحم بالبرقوق":"Tajine viande aux pruneaux",
+"طاجين كفتة بالبيض":"Tajine kefta aux œufs",
+"بسطيلة دجاج":"Pastilla au poulet",
+"رفيسة":"Rfissa",
+"سلاطة مغربية (طماطم وبصل بالزيت)":"Salade marocaine (tomate, oignon, huile)",
+"زعلوك":"Zaalouk",
+"طنجية":"Tanjia",
+"مرقة دجاج بالزيتون والليمون":"Poulet aux olives et citron",
+"موز":"Banane",
+"خضر وفواكه":"Fruits et légumes",
+"تفاح":"Pomme",
+"ليمون (برتقال)":"Orange",
+"تمر":"Dattes",
+"تمرة":"datte",
+"مجهول (كبيرة)":"medjool (grosse)",
+"دلاح":"Pastèque",
+"فراولة":"Fraises",
+"طماطم":"Tomate",
+"خيار":"Concombre",
+"خضرة مسلوقة (مخلطة)":"Légumes à l’eau (mélange)",
+"لوز":"Amandes",
+"حفنة":"poignée",
+"حلويات ووجبات خفيفة":"Sucreries et en-cas",
+"كاوكاو":"Cacahuètes",
+"زيتون":"Olives",
+"أملو":"Amlou",
+"شباكية":"Chebakia",
+"سلو / سفوف":"Sellou / sfouf",
+"كعب الغزال":"Corne de gazelle",
+"بيتزا":"Pizza",
+"زيت الزيتون":"Huile d’olive",
+"دهون":"Lipides",
+"زبدة":"Beurre",
+"معلقة":"cuillère",
+"عسل":"Miel",
+"زبدة الكاوكاو":"Beurre de cacahuète",
+"الفطور":"Petit déjeuner",
+"الغداء":"Déjeuner",
+"العشاء":"Dîner",
+"وجبة خفيفة":"En-cas",
+"جالس":"Assis",
+"بلا رياضة تقريباً":"Presque pas de sport",
+"1–3 حصص في الأسبوع":"1–3 séances par semaine",
+"3–5 حصص":"3–5 séances",
+"عالٍ":"Élevée",
+"6–7 حصص":"6–7 séances",
+"عالٍ جداً":"Très élevée",
+"رياضة + عمل بدني":"Sport + travail physique",
+"زيادة العضل":"Prise de muscle",
+"المحافظة":"Maintien",
+"خفض الدهون":"Perte de gras",
+"اليوم":"Aujourd’hui",
+"أمس":"Hier",
+"سجل الطعام":"Journal alimentaire",
+"التغذية":"Repas",
+"الأهداف":"Objectifs",
+"اليوم السابق":"Jour précédent",
+"اليوم التالي":"Jour suivant",
+"متبقٍ":"restant",
+"زائد":"en trop",
+"الهدف":"Objectif",
+"المستهلك":"Mangé",
+"البروتين":"Protéines",
+"الكربوهيدرات":"Glucides",
+"الدهون":"Lipides",
+"غ":"g",
+"سعرة":"kcal",
+"ب":"P",
+"إضافة طعام":"Ajouter un aliment",
+"مثل أمس":"Comme hier",
+"آخر 7 أيام":"7 derniers jours",
+"المعدل:":"Moyenne :",
+"سعرة ·":"kcal ·",
+"غ بروتين":"g de protéines",
+"الخط = الهدف (":"Trait = objectif (",
+"). الأيام الفارغة = لم يُسجَّل شيء.":"). Jour vide = rien de noté.",
+"الأرقام تقريبية، خصوصاً الأطباق المغربية (تختلف حسب الطبخ). المهم هو الانتظام: سجّل كل يوم وراقب معدل الأسبوع.":"Chiffres approximatifs, surtout pour les plats marocains (selon la recette). Ce qui compte, c’est la régularité : note chaque jour et regarde la moyenne de la semaine.",
+"تم نسخ وجبة أمس (":"Repas d’hier copié (",
+"أهدافك":"Tes objectifs",
+"يأخذ التطبيق الوزن من «وزن الجسم» (":"L’appli prend le poids dans « Poids du corps » (",
+"كغ).":"kg).",
+"الجنس":"Sexe",
+"رجل":"Homme",
+"امرأة":"Femme",
+"العمر":"Âge",
+"الطول (سم)":"Taille (cm)",
+"النشاط":"Activité",
+"تعديل يدوي (اختياري)":"Réglage manuel (facultatif)",
+"السعرات":"Calories",
+"تلقائي":"Auto",
+"البروتين (غ)":"Protéines (g)",
+"حفظ":"Enregistrer",
+"إلغاء":"Annuler",
+"الحساب الحالي: الأيض الأساسي (Mifflin-St Jeor)":"Calcul actuel : métabolisme de base (Mifflin-St Jeor)",
+"× النشاط =":"× activité =",
+"سعرة للمحافظة. الهدف:":"kcal pour maintenir. Objectif :",
+"سعرة · بروتين":"kcal · protéines",
+"غ · دهون":"g · lipides",
+"غ (25%) · كربوهيدرات":"g (25%) · glucides",
+"غ.":"g.",
+"تأكد من العمر والطول":"Vérifie l’âge et la taille",
+"حُفظت الأهداف":"Objectifs enregistrés",
+"حذف «":"Supprimer «",
+"»؟":"» ?",
+"تقريبي":"Approximatif",
+"غ) ·":"g) ·",
+"الأخيرة":"Récents",
+"أطعمتي":"Mes aliments",
+"الفئات":"Catégories",
+"لا توجد نتائج. أضفه يدوياً من «طعام جديد».":"Aucun résultat. Ajoute-le à la main avec « Nouvel aliment ».",
+"كربو":"Gluc.",
+"أدخل الكمية":"Entre la quantité",
+"عُدِّل:":"Modifié :",
+"أُضيف:":"Ajouté :",
+"إضافة سريعة":"Ajout rapide",
+"أدخل السعرات":"Entre les calories",
+"تمت الإضافة":"Ajouté",
+"حصة":"portion",
+"أدخل الاسم والسعرات":"Entre le nom et les calories",
+"حُفظ «":"Enregistré «",
+"حذف هذا الطعام من قائمتك؟":"Supprimer cet aliment de ta liste ?",
+"رجوع":"Retour",
+"إغلاق":"Fermer",
+"ابحث: بيض، حريرة، أرز…":"Cherche : œufs, harira, riz…",
+"طعام جديد":"Nouvel aliment",
+"لكل 100 غ:":"Pour 100 g :",
+"سعرة · ب":"kcal · P",
+"· ك":"· G",
+"· د":"· L",
+"الوحدة":"Unité",
+"غرام":"gramme",
+"الكمية":"Quantité",
+"إنقاص":"Moins",
+"زيادة":"Plus",
+"حفظ التعديل":"Enregistrer la modification",
+"إضافة إلى":"Ajouter à",
+"حذف من":"Supprimer de",
+"حذف هذا الطعام من قائمتي":"Supprimer cet aliment de ma liste",
+"عندما تعرف السعرات فقط (مثلاً من الغلاف أو من مطعم).":"Quand tu connais seulement les calories (étiquette ou restaurant).",
+"الاسم (اختياري)":"Nom (facultatif)",
+"مثلاً: سندويتش":"Exemple : sandwich",
+"إضافة":"Ajouter",
+"انقل الأرقام من الغلاف (لكل 100 غ). تبقى محفوظة في قائمتك.":"Recopie les chiffres de l’étiquette (pour 100 g). Ils restent dans ta liste.",
+"الاسم":"Nom",
+"سعرات / 100غ":"kcal / 100g",
+"بروتين / 100غ":"Protéines / 100g",
+"كربو / 100غ":"Glucides / 100g",
+"دهون / 100غ":"Lipides / 100g",
+"حبة / علبة":"pièce / pot",
+"غرام في الوحدة":"Grammes par unité",
+"حفظ وإضافة":"Enregistrer et ajouter",
+"حدّد أهدافك وابدأ تسجيل الطعام":"Fixe tes objectifs et commence à noter",
+"التغذية اليوم":"Alimentation du jour",
+"يناير":"janvier",
+"فبراير":"février",
+"مارس":"mars",
+"أبريل":"avril",
+"مايو":"mai",
+"يونيو":"juin",
+"يوليو":"juillet",
+"أغسطس":"août",
+"سبتمبر":"septembre",
+"أكتوبر":"octobre",
+"نوفمبر":"novembre",
+"ديسمبر":"décembre",
+"الإثنين":"Lundi",
+"الثلاثاء":"Mardi",
+"الأربعاء":"Mercredi",
+"الخميس":"Jeudi",
+"الجمعة":"Vendredi",
+"السبت":"Samedi",
+"الأحد":"Dimanche",
+"سجّلت مجموعات هنا. امسحها أولًا ثم بدّل":"Des séries sont déjà notées ici. Efface-les d’abord, puis change",
+"بلا بديل: يحتاج مطاطًا فقط، لا آلة.":"Pas de remplaçant : il faut seulement un élastique, pas de machine.",
+"أنت على البديل · التمرين الأصلي":"Tu es sur le remplaçant · exercice d’origine",
+"البديل إن كانت الآلة مشغولة":"Remplaçant si la machine est occupée",
+"ارجع إلى الأصلي":"Revenir à l’exercice d’origine",
+"استعمل البديل":"Utiliser le remplaçant",
+"لا يوجد سجل سابق — اختر وزناً يترك":"Pas d’historique : prends une charge qui laisse",
+"تكرار في الخزان":"reps en réserve",
+"أول مرة — بداية تقديرية من البرنامج. اضبط حتى RIR":"Première fois : départ estimé par le programme. Ajuste jusqu’à RIR",
+"أسبوع Deload: نفس المساعدة، نصف المجموعات":"Semaine Deload : même assistance, moitié des séries",
+"أكملت":"Tu as fait",
+"في كل المجموعات — أنقص المساعدة":"sur toutes les séries : baisse l’assistance de",
+"كغ":"kg",
+"بلا مساعدة — أضف تكراراً":"Sans assistance : ajoute une rep",
+"لم تصل":"Tu n’as pas atteint",
+"تكرارات — زد المساعدة قليلاً إن احتجت":"reps : augmente un peu l’assistance si besoin",
+"نفس المساعدة — زد تكراراً":"Même assistance : ajoute une rep",
+"أسبوع Deload: نفس الوزن، نصف المجموعات، RIR 4–5":"Semaine Deload : même charge, moitié des séries, RIR 4–5",
+"تكرارات في كل المجموعات — زد":"reps sur toutes les séries : ajoute",
+"وصلت الحد الأعلى بوزن الجسم — أضف وزناً صغيراً أو حافظ على الشكل":"Maximum atteint au poids du corps : ajoute une petite charge ou garde la forme",
+"تحت":"Moins de",
+"تكرارات أسبوعين متتاليين — خفّف 10% وابنِ من جديد":"reps deux semaines de suite : baisse de 10% et reconstruis",
+"تكرارات — حافظ على الوزن وركّز على الوصول للحد الأدنى":"reps : garde la charge et vise d’abord le minimum",
+"نفس الوزن — استهدف":"Même charge : vise",
+"تكرار (الحد الأعلى":"reps (maximum",
+"أقل من وزن البار (":"Moins que le poids de la barre (",
+"كغ)":"kg)",
+"تحميل":"Chargement",
+"بلا أقراص":"Sans disques",
+"كل جهة:":"Par côté :",
+"· البار":"· barre",
+"أيام الأسبوع":"Jours de la semaine",
+"Deload مطلوب":"Deload nécessaire",
+"الحل: أسبوع خفيف — 50% من المجموعات، نفس الأوزان، RIR 4–5":"Solution : une semaine légère, 50% des séries, mêmes charges, RIR 4–5",
+"تنبيه مبكر":"Alerte précoce",
+"لا توجد نسخة احتياطية":"Aucune sauvegarde",
+"آخر نسخة منذ":"Dernière sauvegarde il y a",
+"يوماً":"jours",
+"بياناتك على هذا الجهاز فقط.":"Tes données sont seulement sur cet appareil.",
+"احفظ":"Sauvegarder",
+"ثبّت التطبيق":"Installe l’appli",
+"Safari ← مشاركة ← «إضافة إلى الشاشة الرئيسية».":"Safari → Partager → « Sur l’écran d’accueil ».",
+"إخفاء":"Masquer",
+"اليوم،":"Aujourd’hui,",
+"الإعدادات":"Réglages",
+"دقيقة":"minutes",
+"تمارين":"exercices",
+"مجموعة":"séries",
+"نشاط":"activité",
+"أنشطة":"activités",
+"راجع الجلسة":"Revoir la séance",
+"أكمل الجلسة":"Reprendre la séance",
+"ابدأ الجلسة":"Commencer la séance",
+"خطة اليوم":"Plan du jour",
+"من":"sur",
+"أُنجزت":"faits",
+"سوبرست":"Superset",
+"رقم قياسي":"Record",
+"الماضي":"Avant",
+"حصة اليوم":"Séance du jour",
+"استشفاء اليوم":"Récupération du jour",
+"علّم ما أنجزته":"Coche ce que tu as fait",
+"حصة الحركة (~24 دقيقة)":"Séance de mobilité (~24 min)",
+"تمرين اختياري متاح اليوم:":"Un exercice facultatif aujourd’hui :",
+"سجّله":"Noter",
+"مكملات اليوم":"Compléments du jour",
+"شغّل اختصار الساعة أولاً ثم أعد المحاولة":"Lance d’abord le raccourci de la montre, puis réessaie",
+"وصلت بيانات الساعة":"Données de la montre reçues",
+"حُفظت بيانات يوم":"Données enregistrées pour",
+"اضغط «لصق» عندما يسألك الهاتف":"Appuie sur « Coller » quand le téléphone te le demande",
+"هذا المتصفح لا يسمح باللصق":"Ce navigateur ne permet pas de coller",
+"القيمة غير صحيحة":"Valeur incorrecte",
+"الساعة":"Montre",
+"خطوة":"pas",
+"كم، و":"km, et",
+"سعرة (تقدير الساعة)":"kcal (estimation de la montre)",
+"نبض الراحة":"Pouls au repos",
+"ساعات النوم":"Heures de sommeil",
+"حدّث من الساعة":"Actualiser depuis la montre",
+"استورد من الساعة":"Importer depuis la montre",
+"الماء —":"Eau —",
+"لتر":"litres",
+"ل":"L",
+"مل":"ml",
+"كل خانة =":"Une case =",
+"سُجّل الوزن":"Poids enregistré :",
+"الوزن ← هدف":"Poids → objectif",
+"كغ متبقٍ":"kg restants",
+"أنجزته:":"Fait :",
+"لم أنجزه:":"Pas fait :",
+"أدخل عدد التكرارات":"Entre le nombre de reps",
+"رقم قياسي جديد — 1RM ~":"Nouveau record : 1RM ~",
+"راحة السوبرست — ثم":"Repos du superset, puis",
+"راحة — المجموعة":"Repos, série",
+"كل المجموعات مسجّلة":"Toutes les séries sont notées",
+"راحة — التالي:":"Repos, ensuite :",
+"إغلاق الجلسة":"Fermer la séance",
+"مجموعة ·":"séries ·",
+"إنهاء الجلسة":"Terminer la séance",
+"تمرين":"Exercice",
+"· تفعيل":"· activation",
+"السجل والأرقام القياسية":"Historique et records",
+"الراحة":"Repos",
+"نقطة البداية":"Point de départ",
+"المقترح اليوم":"Suggestion du jour",
+"حسب الإحساس":"Au ressenti",
+"المجموعة":"Série",
+"التمرين مكتمل":"Exercice terminé",
+"الحجم":"Volume",
+"كغ · 1RM ~":"kg · 1RM ~",
+"التقنية والملاحظات":"Technique et notes",
+"الوزن المقترح في البرنامج:":"Charge prévue au programme :",
+"شاهد التمرين":"Voir l’exercice",
+"التمرين السابق":"Exercice précédent",
+"لم أنجزه":"Pas fait",
+"أنجزته":"Fait",
+"التمرين التالي":"Exercice suivant",
+"· مسجّلة":"· notée",
+"إنقاص الوزن":"Baisser la charge",
+"الوزن بالكيلوغرام":"Charge en kilos",
+"زيادة الوزن":"Augmenter la charge",
+"كغ · ±":"kg · ±",
+"إنقاص التكرارات":"Moins de reps",
+"عدد التكرارات":"Nombre de reps",
+"زيادة التكرارات":"Plus de reps",
+"تكرار":"reps",
+"حدّث المجموعة":"Mettre à jour la série",
+"سجّل المجموعة":"Valider la série",
+"امسح":"Effacer",
+"تحضير مفصلي":"Préparation articulaire",
+"45 ث":"45 s",
+"تدفق الدم وإحماء الوتر":"Circulation et échauffement du tendon",
+"60 ث":"60 s",
+"تفعيل عصبي":"Activation nerveuse",
+"قريب من وزن العمل":"Proche de la charge de travail",
+"90 ث":"90 s",
+"إحماء متدرّج إلزامي":"Échauffement progressif obligatoire",
+"بعد W4 استرح دقيقتين كاملتين ثم ابدأ مجموعات العمل.":"Après W4, repose-toi 2 minutes complètes puis commence les vraies séries.",
+"— انتهت":": terminé",
+"عمل جيد":"Bon travail",
+"تمارين أنجزتها، و":"exercices faits, et",
+"مجموعة مسجّلة بالوزن":"séries notées avec charge",
+"لم تنجزها":"Non faits",
+"المدة":"Durée",
+"الحجم الكلي":"Volume total",
+"عن الأسبوع الماضي":"par rapport à la semaine dernière",
+"أرقام قياسية":"Records",
+"شارك ملخص الجلسة (صورة)":"Partager le résumé (image)",
+"تم":"OK",
+"العودة للجلسة":"Revenir à la séance",
+"انتهت الراحة — ابدأ":"Repos terminé, à toi",
+"ناقص 15 ثانية":"Moins 15 secondes",
+"زائد 15 ثانية":"Plus 15 secondes",
+"تخطّي الراحة":"Passer le repos",
+"البرنامج،":"Programme,",
+"إحماء —":"Échauffement :",
+"دقائق":"minutes",
+"بلا راحة بينهما":"Sans repos entre les deux",
+"البطن":"Abdos",
+"في النهاية":"À la fin",
+"البديل إن كانت مشغولة":"Remplaçant si c’est occupé",
+"شاهد":"Voir",
+"أهداف يومية":"Objectifs du jour",
+"بروتين غ":"g protéines",
+"كارب غ":"g glucides",
+"دهون غ":"g lipides",
+"لماذا هذا الترتيب؟":"Pourquoi cet ordre ?",
+"جديد":"Nouveau",
+"بلا راحة":"Sans repos",
+"العضلات":"Muscles",
+"الشدة":"Intensité",
+"وزن البداية":"Charge de départ",
+"سجّل هذا التمرين":"Noter cet exercice",
+"لا بيانات بعد — سجّل جلسة لتظهر المنحنيات.":"Pas encore de données : note une séance pour voir les courbes.",
+"منحنى":"Courbe",
+"الحجم الأسبوعي":"Volume de la semaine",
+"آخر 8 أسابيع":"8 dernières semaines",
+"التقدم":"Progrès",
+"أيام هذا الأسبوع":"Jours cette semaine",
+"الحجم (كغ)":"Volume (kg)",
+"الانتظام":"Régularité",
+"أسابيع ← الآن":"Semaines → maintenant",
+"الآن":"auj.",
+"منحنى القوة":"Courbe de force",
+"1RM التقديري":"1RM estimé",
+"اختر تمريناً":"Choisis un exercice",
+"الأفضل (8 أسابيع)":"Meilleur (8 semaines)",
+"Volume Load أسبوعياً":"Volume Load par semaine",
+"المجموعات لكل عضلة":"Séries par muscle",
+"المنجز هذا الأسبوع · الخط = المخطط":"Fait cette semaine · trait = prévu",
+"تحت MEV":"Sous MEV",
+"عند MEV":"À MEV",
+"ضمن MAV":"Dans MAV",
+"فوق MAV":"Au-dessus de MAV",
+"MEV/MAV/MRV: إطار تطبيقي من Renaissance Periodization — دليل إرشادي لا حدود صارمة.":"MEV/MAV/MRV : cadre pratique de Renaissance Periodization. Un repère, pas une limite stricte.",
+"الجاهزية":"Forme du jour",
+"يدخل في قرار Deload":"Compte dans la décision Deload",
+"راقب الأسبوع":"Surveille la semaine",
+"الأداء مستقر":"Performance stable",
+"مؤشر يجمع: هبوط 1RM · التقييم النفسي (":"Indicateur qui combine : baisse du 1RM · score mental (",
+"لم تُدخله بعد":"pas encore rempli",
+"الطاقة":"Énergie",
+"الرغبة في التمرين":"Envie de s’entraîner",
+"جودة النوم":"Qualité du sommeil",
+"سجّل وزنك من «اليوم» لتظهر المنحنيات (يُحفظ يوماً بيوم).":"Note ton poids dans « Aujourd’hui » pour voir les courbes (enregistré jour par jour).",
+"الجسم والقياسات":"Corps et mesures",
+"المحيطات والقوة والتعافي — شهرياً":"Tours, force et récupération, chaque mois",
+"الحركة":"Mobilité",
+"حصة الأحد + الروتين السريع":"Séance du dimanche + routine rapide",
+"القواعد والتغذية":"Règles et alimentation",
+"الأوزان الثقيلة · الوجبات · المكملات · الاستشفاء":"Charges lourdes · repas · compléments · récupération",
+"المراجع":"Références",
+"مصادر موثّقة ومستوى الثقة":"Sources vérifiées et niveau de confiance",
+"النسخ الاحتياطي":"Sauvegarde",
+"احفظ واسترجع كل بياناتك":"Sauvegarde et restaure toutes tes données",
+"المزيد":"Plus",
+"صور التمارين: free-exercise-db (Unlicense). التمارين بلا صورة: رسمة توضيحية.":"Photos des exercices : free-exercise-db (Unlicense). Exercices sans photo : dessin.",
+"PROGRAMME 23 — تصميم وتطبيق جديدان. البرنامج والأوزان المسجّلة من V22.3.4 كما هي.":"PROGRAMME 23 : nouveau design et nouvelle appli. Le programme et les charges notées depuis V22.3.4 sont intacts.",
+"— سجّل مرة في الشهر. إن لم تتحسن خلال":": note une fois par mois. Sans progrès en",
+"أسابيع فهناك مشكلة.":"semaines, il y a un problème.",
+"القوة (أفضل أداء)":"Force (meilleure performance)",
+"كغ × تكرار":"kg × reps",
+"تكرار أو +كغ":"reps ou +kg",
+"المحيطات (سم — صباحاً)":"Tours (cm, le matin)",
+"الخصر":"Taille",
+"سم":"cm",
+"الذراع":"Bras",
+"الكتف":"Épaules",
+"الفخذ":"Cuisse",
+"التعافي":"Récupération",
+"نبض الصباح":"Pouls du matin",
+"مثال 58":"Exemple 58",
+"ألم الركبة (0–10)":"Douleur au genou (0–10)",
+"ساعة":"h",
+"إشارات تدعم Deload":"Signes en faveur d’un Deload",
+"ألم ركبة مستمر · فقدان شهية · نبض صباح +5 عن معتادك · تكرارات أبطأ رغم نوم وتغذية جيدين. اجتماع 2–3 منها ← خفّف الحمل.":"Douleur au genou qui dure · perte d’appétit · pouls du matin +5 au-dessus de d’habitude · reps plus lentes malgré un bon sommeil et une bonne alimentation. Si 2–3 signes sont réunis → allège.",
+"حصة الأحد":"Séance du dimanche",
+"بنداً بلا أثقال، من الرقبة إلى الكاحلين. ليست علاجاً للكتف ولا للركبة.":"exercices sans charge, du cou aux chevilles. Ce n’est pas un traitement de l’épaule ni du genou.",
+"كل حركة بمدى بلا ألم: الشدّ المريح مقبول، الألم الحاد أو الوخز = توقف.":"Chaque mouvement sans douleur : un étirement confortable est normal, une douleur vive ou un pincement = arrêt.",
+"nالكتف الأيسر: لا تصل لوضع يشبه نهاية الهبوط في العقلة.":"nÉpaule gauche : évite toute position qui ressemble au bas de la traction.",
+"nالركبة: لا ثني تحت حمل، ولا Deep Squat Hold ولا Pigeon ولا Hero Pose.":"nGenou : pas de flexion sous charge, ni Deep Squat Hold, ni Pigeon, ni Hero Pose.",
+"شاهد الحركة":"Voir le mouvement",
+"الروتين السريع — مضاد القيادة":"Routine rapide anti-conduite",
+"حركات":"mouvements",
+"موقوف":"Suspendu",
+"Konrad 2024 · Afonso 2021 · NHS. الجرعات اختيار تصميمي لا توصية مثبتة.":"Konrad 2024 · Afonso 2021 · NHS. Les doses sont un choix de conception, pas une recommandation prouvée.",
+"الأوزان الثقيلة":"Charges lourdes",
+"بعد W4":"Après W4",
+"استرح دقيقتين كاملتين":"Repose-toi 2 minutes complètes",
+"بين مجموعات العمل":"Entre les séries de travail",
+"3 دقائق للمركبات 4–6 تكرارات":"3 minutes pour les grands exercices en 4–6 reps",
+"زد 2.5 كغ عند إكمال الحد الأعلى — المدرب في التطبيق يطبّقها تلقائياً":"Ajoute 2.5 kg quand le maximum est atteint : le coach de l’appli le fait tout seul",
+"2–3 تكرارات في الخزان دائماً":"Toujours 2–3 reps en réserve",
+"التقنية":"Technique",
+"لا تزد الوزن على حساب الشكل":"N’augmente pas la charge au détriment du geste",
+"قرار متعدد المؤشرات — 1RM + نفسي + Volume Load":"Décision à plusieurs indicateurs : 1RM + mental + Volume Load",
+"الوجبات اليومية":"Repas de la journée",
+"4 بيض + خبز أسمر 2 شريحة + زيتون":"4 œufs + 2 tranches de pain complet + olives",
+"200غ دجاج/لحم + أرز + خضار":"200g de poulet/viande + riz + légumes",
+"البروتين الأكبر":"Le plus gros apport en protéines",
+"2 Perly + مكسرات أو تونة":"2 Perly + fruits secs ou thon",
+"بروتين + دهون":"Protéines + lipides",
+"موزة + شريحة خبز أسمر":"Banane + 1 tranche de pain complet",
+"36غ كارب + Collagen + Vit C":"36g de glucides + Collagen + Vit C",
+"سكوب Tesla + Creatine 5غ":"1 scoop Tesla + Creatine 5g",
+"بروتين سريع":"Protéine rapide",
+"Casein طبيعي":"Caséine naturelle",
+"المكملات":"Compléments",
+"15غ + 500mg — قبل التمرين بساعة":"15g + 500mg, 1 h avant l’entraînement",
+"5غ — كل يوم بدون استثناء":"5g, chaque jour sans exception",
+"مع الإفطار":"Avec le petit déjeuner",
+"صباح + مساء":"Matin + soir",
+"3 أقراص — 300mg عنصري — قبل النوم":"3 comprimés, 300mg élément, avant de dormir",
+"قرص واحد — 15mg — قبل النوم":"1 comprimé, 15mg, avant de dormir",
+"كارب قبل التمرين":"Glucides avant l’entraînement",
+"موزة + خبز أسمر":"Banane + pain complet",
+"الاستشفاء — سونا · جاكوزي":"Récupération : sauna · jacuzzi",
+"السونا":"Sauna",
+"بلا قيد — أي يوم":"Sans limite, tous les jours",
+"لا دليل أنها تعيق التضخيم.":"Aucune preuve qu’il freine la prise de muscle.",
+"الجاكوزي الساخن":"Jacuzzi chaud",
+"آمن تماماً بعد الأثقال.":"Sans problème après les charges.",
+"الجاكوزي البارد":"Bain froid",
+"الأحد فقط":"Dimanche seulement",
+"بعد 24 ساعة من آخر تمرين أرجل.":"24 h après la dernière séance de jambes.",
+"ثلج موضعي على الركبة":"Glace locale sur le genou",
+"أي يوم عند الألم":"N’importe quel jour en cas de douleur",
+"المفصل فقط 15د — لا غمر الفخذ.":"L’articulation seulement, 15 min, sans plonger la cuisse.",
+"لا ماء بارد على الأرجل — الأربعاء والسبت":"Pas d’eau froide sur les jambes le mercredi et le samedi",
+"الغمر البارد (~10–15°م) بعد تدريب المقاومة مباشرة يثبط إشارات التضخيم. التأثير يعتمد على التوقيت والحرارة والمدة: قرب التمرين = أكبر تأثير · بعد 4–6 ساعات يخف كثيراً · الماء المعتدل (~20°م) أقل ضرراً. Roberts 2015 · Fyfe 2019.":"Le bain froid (~10–15°C) juste après la musculation freine les signaux de croissance. L’effet dépend du délai, de la température et de la durée : près de la séance = effet maximal · après 4–6 h il baisse beaucoup · une eau tiède (~20°C) gêne moins. Roberts 2015 · Fyfe 2019.",
+"مؤكد — يطابق المصدر المفتوح":"Confirmé : correspond à la source ouverte",
+"جزئي أو غير مؤكد":"Partiel ou non confirmé",
+"رأي آخر — مسألة خلافية":"Autre avis : question débattue",
+"فُتحت صفحة كل مصدر وقورن ما فيها بما يُنسب إليه (1 نوفمبر 2026). «ملخص ثانوي» = الصفحة المفتوحة ليست الورقة نفسها.":"La page de chaque source a été ouverte et comparée à ce qu’on lui attribue (1er novembre 2026). « Résumé secondaire » = la page ouverte n’est pas l’article lui-même.",
+"الصفحة:":"Page :",
+"ملف واحد فيه كل شيء":"Un seul fichier avec tout",
+"لم تُحفظ بعد":"Pas encore sauvegardé",
+"يوم":"jours",
+"الأوزان، الماء، المكملات، القياسات، الوزن، التقييم والإعدادات. احفظه في «الملفات» أو iCloud واسترجعه على أي جهاز.":"Charges, eau, compléments, mesures, poids, évaluation et réglages. Garde-le dans « Fichiers » ou iCloud et restaure-le sur n’importe quel appareil.",
+"حفظ نسخة احتياطية":"Enregistrer une sauvegarde",
+"استرجاع من ملف":"Restaurer depuis un fichier",
+"في iPhone بيانات Safari وبيانات التطبيق المثبّت منفصلة: احفظ نسخة من أحدهما واسترجعها في الآخر.":"Sur iPhone, les données de Safari et de l’appli installée sont séparées : sauvegarde d’un côté et restaure de l’autre.",
+"التخزين محمي من الحذف التلقائي.":"Stockage protégé contre la suppression automatique.",
+"المتصفح لم يمنح التخزين الدائم — احرص على النسخ.":"Le navigateur n’a pas accordé le stockage permanent : pense aux sauvegardes.",
+"المظهر":"Apparence",
+"داكن":"Sombre",
+"فاتح":"Clair",
+"مؤقت الراحة":"Minuteur de repos",
+"صوت نهاية الراحة":"Son de fin de repos",
+"اهتزاز (حيث يدعمه الجهاز)":"Vibration (si l’appareil le permet)",
+"جرّب الصوت":"Tester le son",
+"البار":"Barre",
+"وزن البار يُستعمل في محمّل الأقراص.":"Le poids de la barre sert au calcul des disques.",
+"تعذّر حفظ الملف":"Impossible d’enregistrer le fichier",
+"تم حفظ النسخة الاحتياطية":"Sauvegarde enregistrée",
+"الملف غير صالح":"Fichier non valide",
+"هذا الملف لا يحتوي نسخة كاملة":"Ce fichier ne contient pas une sauvegarde complète",
+"استرجاع":"Restaurer",
+"عنصراً من نسخة":"éléments d’une sauvegarde du",
+"؟ ستُستبدل بيانات هذا الجهاز.":"? Les données de cet appareil seront remplacées.",
+"تعذّر الاسترجاع — مساحة غير كافية":"Restauration impossible : pas assez d’espace",
+"تم الاسترجاع":"Restauration terminée",
+"البرنامج":"Programme",
+"التنقل":"Navigation",
+"سجل الجلسات":"Historique des séances",
+"كل أسبوع وكل جلسة بالتفصيل":"Chaque semaine et chaque séance en détail",
+"الأرقام القياسية":"Records",
+"أفضل أداء لكل تمرين — منذ البداية":"Meilleure performance par exercice, depuis le début",
+"صور التقدم":"Photos de progrès",
+"قبل / بعد — على هذا الجهاز":"Avant / après, sur cet appareil",
+"أسبوع":"Semaine",
+"سجل التمرين":"Historique de l’exercice",
+"أسبوع مسجّل":"semaines notées",
+"لا توجد مجموعات مسجّلة بعد لهذا التمرين.":"Aucune série notée pour cet exercice.",
+"أثقل وزن":"Charge la plus lourde",
+"أكثر تكرارات":"Plus grand nombre de reps",
+"أعلى حجم أسبوعي":"Plus gros volume hebdo",
+"منحنى 1RM التقديري":"Courbe du 1RM estimé",
+"منحنى التكرارات":"Courbe des reps",
+"آخر":"Les",
+"أسابيع مسجّلة":"dernières semaines notées",
+"يظهر المنحنى بعد أسبوعين مسجّلين.":"La courbe apparaît après deux semaines notées.",
+"كل الجلسات":"Toutes les séances",
+"لا توجد جلسات مسجّلة بعد.":"Aucune séance notée.",
+"جلسات ·":"séances ·",
+"تمارين ·":"exercices ·",
+"أُنجز بلا أوزان":"Fait sans charge",
+"لم يُنجز":"Pas fait",
+"عرض أسابيع أقدم":"Voir des semaines plus anciennes",
+"أفضل أداء لكل تمرين من كل ما سجّلته. اضغط على تمرين لرؤية سجله الكامل.":"Meilleure performance de chaque exercice depuis le début. Appuie sur un exercice pour voir tout son historique.",
+"أثقل:":"Plus lourd :",
+"أكثر تكرارات:":"Plus de reps :",
+"لا توجد بيانات بعد.":"Pas encore de données.",
+"1RM تقديري = متوسط معادلتي Epley وBrzycki — تقدير لا اختبار فعلي.":"1RM estimé = moyenne des formules Epley et Brzycki. Une estimation, pas un vrai test.",
+"حذف هذه الصورة نهائياً؟":"Supprimer cette photo définitivement ?",
+"جارٍ الحفظ…":"Enregistrement…",
+"تعذّر حفظ الصورة":"Impossible d’enregistrer la photo",
+"تم حفظ الصورة":"Photo enregistrée",
+"الصورة غير مدعومة":"Photo non prise en charge",
+"صورة كل 2–4 أسابيع، نفس الإضاءة ونفس الوقفة. اختر صورتين للمقارنة.":"Une photo toutes les 2–4 semaines, même lumière et même pose. Choisis deux photos à comparer.",
+"أضف صورة":"Ajouter une photo",
+"جارٍ التحميل…":"Chargement…",
+"المقارنة":"Comparaison",
+"لا توجد صور بعد.":"Aucune photo.",
+"كل الصور":"Toutes les photos",
+"اختيار":"Choisir",
+"حذف":"Supprimer",
+"الصور محفوظة على هذا الهاتف فقط وتدخل في ملف النسخة الاحتياطية.":"Les photos restent sur ce téléphone et entrent dans le fichier de sauvegarde.",
+"المجموعات":"Séries",
+"تمارين أخرى":"autres exercices",
+"رقم قياسي جديد":"nouveaux records",
+"تعذّر إنشاء الصورة":"Impossible de créer l’image",
+"تدوير خارجي بالمطاط":"Rotation externe à l’élastique",
+"ضغط مائل بالبار":"Développé incliné à la barre",
+"سحب أمامي بقبضة محايدة":"Tirage vertical, prise neutre",
+"تجديف جالس بالكابل":"Tirage horizontal à la poulie basse",
+"ضغط مستوٍ بالدمبل":"Développé couché aux haltères",
+"رفع جانبي بالكابل":"Élévation latérale à la poulie",
+"ترايسبس بالحبل":"Extension triceps à la corde",
+"بايسبس بالدمبل بالتبديل":"Curl alterné aux haltères",
+"سحب الحبل نحو الوجه":"Face pull à la corde",
+"ضغط الكتف بالدمبل، قبضة محايدة":"Développé épaules aux haltères",
+"تدوير خارجي بالكابل":"Rotation externe à la poulie",
+"ضغط مائل على سميث":"Développé incliné à la Smith machine",
+"سحب بذراع واحدة على الكابل":"Tirage vertical à un bras",
+"تجديف جالس مدعوم على الصدر":"Rowing assis avec appui poitrine",
+"ضغط الصدر بالآلة":"Presse pectorale",
+"رفع جانبي بالدمبل":"Élévations latérales aux haltères",
+"ترايسبس بالآلة":"Extension triceps à la machine",
+"بايسبس بالآلة":"Curl biceps à la machine",
+"رفرفة خلفية بالدمبل على مقعد مائل":"Oiseau sur banc incliné",
+"ضغط الكتف بالآلة":"Presse épaules",
+"بسط الركبة بالمطاط (TKE)":"Extension terminale du genou",
+"سكوات على الصندوق":"Box squat à la barre",
+"ضغط الأرجل، القدمان مرتفعتان":"Presse à cuisses, pieds hauts",
+"دفع الورك بالبار":"Hip thrust à la barre",
+"ثني الأرجل جالسًا":"Leg curl assis",
+"المشي بالأثقال":"Marche du fermier",
+"باور سكوات (Etenon)":"Machine à squat guidé (Power Squat)",
+"آلة السمانة (Pure Strength)":"Machine à mollets",
+"سكوات بالدمبل إلى المقعد":"Squat haltères sur banc",
+"سكوات على سميث":"Squat à la Smith machine",
+"جسر الأرداف بالبار على الأرض":"Pont fessier à la barre",
+"ثني الأرجل مستلقيًا":"Leg curl allongé",
+"رفع الكتفين بالدمبل مع الثبات":"Shrugs aux haltères",
+"هاك سكوات":"Hack squat",
+"سمانة واقفًا على سميث":"Mollets debout à la Smith machine",
+"عجلة البطن":"Roue abdominale",
+"عقلة مدعومة، قبضة واسعة":"Tractions assistées",
+"ضغط منحدر بالدمبل":"Développé décliné aux haltères",
+"هامر بالدمبل":"Curl marteau aux haltères",
+"ترايسبس فوق الرأس بالحبل":"Extension triceps au-dessus de la tête",
+"رفرفة خلفية بالآلة (Etenon)":"Oiseau à la machine",
+"تفتيح مائل بالآلة (Etenon)":"Écarté incliné à la machine",
+"ضغط مستوٍ على سميث":"Développé couché à la Smith machine",
+"سحب أمامي بقبضة واسعة":"Tirage vertical, prise large",
+"كابل من الأعلى إلى الأسفل":"Écarté à la poulie, haut vers bas",
+"هامر بالحبل على الكابل":"Curl marteau à la corde",
+"تجديف T-bar مدعوم على الصدر":"Rowing T-bar avec appui poitrine",
+"رفرفة خلفية بالدمبل جالسًا":"Oiseau assis aux haltères",
+"تفتيح بالآلة (Pec Fly)":"Écarté à la machine",
+"ديدليفت رومانية":"Soulevé de terre roumain",
+"رفع الأرجل مستلقيًا":"Relevé de jambes allongé",
+"ضغط بالوف بالكابل":"Pallof press à la poulie",
+"سكوات بالدمبل أمام الصدر":"Goblet squat",
+"ضغط الأرجل":"Presse à cuisses",
+"رفع الكتفين بالبار":"Shrugs à la barre",
+"ضم الفخذين بالآلة (Etenon)":"Machine adducteurs",
+"سمانة جالسًا بالدمبل":"Mollets assis avec haltères",
+"إبعاد الفخذين بالآلة (Etenon)":"Machine abducteurs",
+"ديدليفت رومانية بالدمبل":"Soulevé de terre roumain aux haltères",
+"كرنش عكسي":"Crunch inversé",
+"بلانك جانبي":"Gainage latéral",
+"رفع الكتفين بالدمبل":"Shrugs aux haltères",
+"ضم الفخذ بالكابل":"Adduction à la poulie",
+"سمانة جالسًا بالبار":"Mollets assis à la barre",
+"رفع الرجل جانبيًا واقفًا":"Abduction debout",
+"اللغة · المظهر · الصوت · البار":"Langue · apparence · son · barre",
+"اللغة":"Langue",
+"جسر الأرداف":"Pont fessier",
+"كم من الوقت لديك؟":"Combien de temps as-tu ?",
+"كاملة":"complète",
+"التمارين الأساسية فقط، حوالي":"Seulement l’essentiel, environ",
+"دقيقة مع الإحماء.":"min, échauffement compris.",
+"خارج وقت اليوم:":"Hors du temps d’aujourd’hui :"};
+(function(){
+  var src=document.getElementById("src").textContent,run=function(t){var e=document.createElement("script");e.textContent=t;document.body.appendChild(e);};
+  var dir=function(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="fr"?"ltr":"rtl";};
+  dir();
+  if(LANG==="fr"){
+    run(src.replace(/[^"'<>`\\]*[\u0600-\u06ff][^"'<>`\\]*/g,function(m){var k=m.trim();return Object.prototype.hasOwnProperty.call(FR,k)?m.replace(k,function(){return FR[k];}):m;}));
+    if(typeof render!=="function"){LANG="ar";dir();run(src);}
+  }else run(src);
+})();
 </script>
 </body>
 </html>
