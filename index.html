@@ -691,7 +691,7 @@ details.fold{border-block:1px solid var(--line)}details.fold summary{padding-inl
 .opt button[aria-pressed=true] small{color:var(--k)}.figs small{opacity:.85}.tag,.heat .hl{font-size:12px}
 .fld select,.fld input{font-size:16px}body.t-light{--ink3:#5A5A5A}body.t-light .tag.heavy{color:#A62A1E}
 .wbar{height:10px;border-radius:5px;background:var(--s3);overflow:hidden;margin:6px 0 10px}.wbar i{display:block;height:100%;background:var(--pc);border-radius:5px}
-</style>
+.field.me{min-height:440px;background:var(--pc) url(icons/me.jpg) center 20%/cover;color:#fff}.field.me::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.05) 35%,rgba(0,0,0,.88) 85%)}.field.me>*{position:relative}.field.me .bigplate{display:none}.field.me .eyebrow,.field.me .hs,.field.me .huge,.field.me .figs{color:#fff}.field.me .huge{margin-top:190px;font-size:52px}.field.me .btn.go{background:var(--pc);color:var(--k)}.field.me .btn.go .ic{color:var(--k);fill:var(--k)}.field.me .meter-b i{background:rgba(255,255,255,.3)}.field.me .meter-b i.on{background:var(--pc)}</style>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true"><img src="icons/icon-512.png" alt=""><b>PROGRAMME</b></div>
@@ -1846,7 +1846,7 @@ function todayView(){
   var id=S.day,dp=P[id],di=dayInfo(id),isT=id===todayId(),tr=isTrain(id),h='';
   var T=dayTot(id),started=T.d>0||finCount(id)>0,full=T.t>0&&!logList(id).some(function(i){return isOpen(id,i);}),spin=S.spin;S.spin=0;
   var du=ORD0[id]&&durOf(id)?"~"+EST[id]:(String(dp.dur||"").match(/~?\d+(?:[–-]\d+)?/)||[])[0],dt=new Date();
-  h+='<section class="field"><svg class="bigplate'+(spin?' spin':'')+'" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="42"/><circle class="hole" cx="100" cy="100" r="13"/><path d="M100 26v22M100 152v22M26 100h22M152 100h22"/></svg>';
+  h+='<section class="field me"><svg class="bigplate'+(spin?' spin':'')+'" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="42"/><circle class="hole" cx="100" cy="100" r="13"/><path d="M100 26v22M100 152v22M26 100h22M152 100h22"/></svg>';
   h+='<header class="bar-top"><div class="t"><div class="eyebrow">'+(isT?"اليوم، "+esc(WDN[id])+" "+N(dt.getDate())+" "+esc(MONTHS[dt.getMonth()]):esc(WDN[id]))+'</div></div><button class="ib" onclick="go(\'more\',\'settings\')" aria-label="الإعدادات" data-fk="set">'+ic("sliders",20)+'</button></header>';
   h+='<h1 class="huge">'+numify(dp.title)+'</h1><p class="hs">'+numify(dp.sub)+'</p>';
   h+='<div class="figs">'+(du?'<div><b>'+esc(du)+'</b><span>دقيقة</span></div>':'')+(T.t?'<div><b>'+finCount(id)+'<small>/'+logList(id).length+'</small></b><span>تمارين</span></div><div><b>'+T.d+'<small>/'+T.t+'</small></b><span>مجموعة</span></div>':'<div><b>'+dp.ex.filter(function(e){return !(e.sc>0);}).length+'</b><span>'+(id==="sun"?"نشاط":"أنشطة")+'</span></div>')+'</div>';
