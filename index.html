@@ -748,7 +748,7 @@ var P={
   mon:{
     title:"علوي A",
     sub:"صدر + ترايسبس أولوية · ظهر عرض · كتف جانبي",
-    dur:"~90 دقيقة",
+    dur:"~100 دقيقة",
     color:"#FF6B35",
     note:"يوم علوي أول — صدر وترايسبس محور اليوم. الكتف الأيسر: راقبه في كل حركة سحب علوي.",
     warmup:["30% من وزن العمل × 8 تكرار","50% × 5 تكرار","70% × 3 تكرار","85% × 2 تكرار، ثم راحة دقيقتين قبل المجموعة الأولى الفعلية"],
@@ -843,7 +843,7 @@ var P={
   fri:{
     title:"علوي B",
     sub:"ظهر وسط + بايسبس أولوية · صدر وكتف ثانيان",
-    dur:"~85 دقيقة",
+    dur:"~95 دقيقة",
     color:"#96CEB4",
     note:"المرة الثانية للجزء العلوي. التجديف مدعوم على الصدر ليرتاح أسفل الظهر. راقب الكتف الأيسر.",
     warmup:["30% من وزن العمل × 8 تكرار","50% × 5 تكرار","70% × 3 تكرار","85% × 2 تكرار، ثم راحة دقيقتين قبل المجموعة الأولى الفعلية"],
@@ -866,12 +866,12 @@ var P={
       {o:"13",n:"تفتيح مائل بالآلة (Etenon)",e:"Machine Incline Pec Fly",fr:"Écarté incliné à la machine",pic:"Incline_Dumbbell_Flyes",rev:1,sw:"ابدأ بوزن خفيف",s:"5 × 12–15",r:75,rir:"1–2",wt:"خفيف–متوسط",wc:"#FFA94D",m:"صدر علوي",tip:"المرفقان مثنيان قليلًا. لا ترجع بيديك خلف مستوى الصدر. الصورة تشرح الحركة نفسها بالدمبل.",yt:"",sc:5,sets:5,muscles:["صدر علوي"],isNew:true}
     ],
     abs:null,
-    anote:"إحماء الكتف، ثم الأولوية وأنت في كامل قوتك: العقلة لعرض الظهر ثم أعلى الصدر. بعدها ضغط الصدر والتجديف، ثم الكتف، والذراعان في الأخير.",
+    anote:"إحماء الكتف، ثم ضغط الصدر، وبعده الأولوية: العقلة لعرض الظهر (ابدأها بمجموعة سهلة بمساعدة أكبر) ثم أعلى الصدر. بعدها التجديف والكتف، والذراعان في الأخير.",
   },
   sat:{
     title:"سفلي B",
     sub:"أوتار أولوية (RDL) · سمانة · بطن",
-    dur:"~60 دقيقة",
+    dur:"~65 دقيقة",
     color:"#F39C12",
     note:"يوم الأوتار. RDL بوزن خفيف في البداية — راقب أسفل الظهر من القيادة.",
     warmup:["30% من وزن العمل × 8 تكرار","50% × 5 تكرار","70% × 3 تكرار","85% × 2 تكرار، ثم راحة دقيقتين قبل المجموعة الأولى الفعلية"],
@@ -1708,7 +1708,7 @@ function saveSV(){lsSet("sv20_1",{day:S.day,psych:PSY,psyOk:PSYOK,bw:BW});}
 // ── سجلات ──
 function done(e){return !!e&&e.kg!==""&&e.kg!=null&&e.reps!==""&&e.reps!=null;}
 // ترتيب العرض فقط: أرقام التمارين في التخزين لا تتغيّر، فلا تختلط الأوزان المسجّلة
-var ORD0={"mon": [0, 1, 2, 3, 4, 10, 5, 8, 6, 7], "wed": [0, 1, 2, 9, 3, 5, 10, 7], "fri": [0, 3, 13, 1, 11, 4, 5, 12, 7, 8, 9], "sat": [1, 10, 9, 3, 13, 14, 12, 11, 6, 7]},ORD={};
+var ORD0={"mon": [0, 1, 2, 3, 4, 10, 5, 8, 6, 7], "wed": [0, 1, 2, 9, 3, 5, 10, 7], "fri": [0, 1, 3, 13, 11, 4, 5, 12, 7, 8, 9], "sat": [1, 10, 9, 3, 13, 14, 12, 11, 6, 7]},ORD={};
 // مدة الحصة: لكل يوم ولكل أسبوع. PRI = ترتيب الأهمية (الإحماء المفصلي KEEP يبقى دائماً). لا تُحذف مجموعة مسجّلة أبداً.
 var PRI={mon:[1,2,5,4,6,3,7,8,10],wed:[1,5,2,10,9,3,7],fri:[3,13,5,11,1,8,9,12,4,7],sat:[1,10,13,3,6,9,14,12,11,7]},KEEP={mon:0,wed:0,fri:0},DROP={},EST={};
 var SC0={};Object.keys(ORD0).forEach(function(d){SC0[d]={};P[d].ex.forEach(function(e,i){e.s0=e.s;if(i<ALT0&&e.sc>0)SC0[d][i]=e.sc;});P[d].abs0=P[d].abs||[];});
@@ -2516,6 +2516,8 @@ var FR={"تعذّر الحفظ على هذا الجهاز":"Enregistrement impos
 "راحة":"Repos",
 "صدر + ترايسبس أولوية · ظهر عرض · كتف جانبي":"Priorité pectoraux et triceps · largeur du dos · épaules, côté",
 "~90 دقيقة":"~90 min",
+"~100 دقيقة":"~100 min",
+"~95 دقيقة":"~95 min",
 "يوم علوي أول — صدر وترايسبس محور اليوم. الكتف الأيسر: راقبه في كل حركة سحب علوي.":"Premier jour haut du corps : pectoraux et triceps d’abord. Épaule gauche : surveille-la sur chaque tirage vers le haut.",
 "30% من وزن العمل × 8 تكرار":"30% de la charge de travail × 8 reps",
 "50% × 5 تكرار":"50% × 5 reps",
@@ -2655,7 +2657,7 @@ var FR={"تعذّر الحفظ على هذا الجهاز":"Enregistrement impos
 "الصدر ملتصق بالمسند. اسحب بالمرفقين واعصر لوحي الكتف.":"Poitrine collée à l’appui. Tire avec les coudes et serre les omoplates.",
 "الصدر على المسند والذراعان شبه مستقيمتين. افتح للخلف ببطء.":"Poitrine sur l’appui, bras presque tendus. Ouvre lentement vers l’arrière.",
 "المرفقان مثنيان قليلًا. لا ترجع بيديك خلف مستوى الصدر. الصورة تشرح الحركة نفسها بالدمبل.":"Coudes légèrement fléchis. Ne passe pas les mains derrière la poitrine. La photo montre le même mouvement aux haltères.",
-"إحماء الكتف، ثم الأولوية وأنت في كامل قوتك: العقلة لعرض الظهر ثم أعلى الصدر. بعدها ضغط الصدر والتجديف، ثم الكتف، والذراعان في الأخير.":"On échauffe l’épaule, puis les priorités tant que tu es frais : tractions pour la largeur du dos, puis haut des pectoraux. Ensuite presse et rowing, les épaules, et les bras à la fin.",
+"إحماء الكتف، ثم ضغط الصدر، وبعده الأولوية: العقلة لعرض الظهر (ابدأها بمجموعة سهلة بمساعدة أكبر) ثم أعلى الصدر. بعدها التجديف والكتف، والذراعان في الأخير.":"On échauffe l’épaule, puis la presse pectorale, puis les priorités : tractions pour la largeur du dos (commence par une série facile avec plus d’assistance), puis haut des pectoraux. Ensuite rowing, épaules, et les bras à la fin.",
 "أوتار أولوية (RDL) · سمانة · بطن":"Priorité ischios (RDL) · mollets · abdos",
 "~60 دقيقة":"~60 min",
 "يوم الأوتار. RDL بوزن خفيف في البداية — راقب أسفل الظهر من القيادة.":"Jour des ischios. RDL léger au début : surveille le bas du dos après la conduite.",
